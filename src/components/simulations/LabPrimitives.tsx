@@ -10,19 +10,19 @@ interface LabFrameProps {
 
 export function LabFrame({ title, caption, onReset, children }: LabFrameProps) {
   return (
-    <div className="rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] p-4 sm:p-5">
+    <div className="rounded-2xl border border-[#DFE3EB] bg-[#F5F7FA] shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)] p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3 mb-3">
         <div>
-          <div className="text-[11px] font-mono uppercase tracking-[0.06em] text-[#6E6D6A]">
+          <div className="text-[11px] font-mono uppercase tracking-[0.06em] text-[#454952]">
             Interactive Lab
           </div>
-          <h4 className="text-sm font-semibold text-[#111111] mt-0.5">{title}</h4>
-          {caption && <p className="text-xs text-[#6E6D6A] mt-0.5">{caption}</p>}
+          <h4 className="text-sm font-semibold text-[#0B0C0E] mt-0.5">{title}</h4>
+          {caption && <p className="text-xs text-[#454952] mt-0.5">{caption}</p>}
         </div>
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[#EAEAEA] bg-[#FBFBFA] px-2.5 py-1 text-xs font-medium text-[#6E6D6A] hover:text-[#111111] hover:border-[#D4D4D4] active:scale-[0.98] transition"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#DFE3EB] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#454952] hover:text-[#0B0C0E] hover:border-[#B8C0CC] active:scale-[0.98] transition-all"
           title="Reset parameters"
         >
           <ArrowCounterClockwise size={13} weight="bold" />
@@ -57,8 +57,8 @@ export function SliderControl({
   return (
     <label className="flex flex-col gap-1">
       <div className="flex items-center justify-between text-xs">
-        <span className="text-[#6E6D6A] font-medium">{label}</span>
-        <span className="font-mono tabular-nums text-[#111111] font-medium">
+        <span className="text-[#454952] font-medium">{label}</span>
+        <span className="font-mono tabular-nums text-[#0B0C0E] font-semibold">
           {value.toFixed(decimals)}
           {unit ? ` ${unit}` : ''}
         </span>
@@ -83,7 +83,7 @@ interface ReadoutChipProps {
 }
 
 const TONE_MAP: Record<NonNullable<ReadoutChipProps['tone']>, string> = {
-  neutral: 'bg-[#FBFBFA] border-[#EAEAEA] text-[#111111]',
+  neutral: 'bg-[#FFFFFF] border-[#DFE3EB] text-[#0B0C0E]',
   blue: 'bg-[#EBF4FF] border-[#D6E8FF] text-[#1D5D9B]',
   emerald: 'bg-[#EDF3EC] border-[#D6E5D4] text-[#2B5B2E]',
   amber: 'bg-[#FBF3DB] border-[#EFE2B8] text-[#8F5E00]',

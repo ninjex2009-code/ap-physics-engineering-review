@@ -84,6 +84,15 @@ export const unit2: UnitData = {
       title: 'Riverboat Relative Velocity Independence',
       intuition:
         'Aiming a boat straight across a river means its cross-river speed determines crossing time alone. The river current simply carries it downstream during that time.',
+      keyPoints: [
+        String.raw`Perpendicular velocity components are completely independent: only the cross-river component $v_{\text{boat},\perp}$ determines crossing time $t_{\text{cross}} = W / v_{\text{boat},\perp}$.`,
+        String.raw`Downstream drift equals the river current multiplied by crossing time ($d_{\text{drift}} = v_{\text{river}}\,t_{\text{cross}}$), while ground speed is $\sqrt{v_{\text{boat}}^2 + v_{\text{river}}^2}$.`,
+        'To land directly opposite your starting point (zero drift), you must aim upstream so your upstream component cancels the river current, which reduces cross-river speed and increases crossing time.',
+      ],
+      whenToUse:
+        'Use this whenever a boat crosses a flowing river or an airplane flies through a crosswind and you need crossing time, drift, or ground speed.',
+      examTrap:
+        String.raw`Never divide river width $W$ by the diagonal ground speed $\sqrt{v_{\text{boat}}^2 + v_{\text{river}}^2}$ to find crossing time—use only the velocity component perpendicular to the banks.`,
       featuredEquation: String.raw`$$t_{\text{cross}} = \frac{W}{v_{\text{boat}}}, \quad d_{\text{drift}} = v_{\text{river}}\cdot t_{\text{cross}}$$`,
       symbols: [
         {
@@ -115,6 +124,15 @@ export const unit2: UnitData = {
       title: 'Level-Ground Projectile Symmetry & Apex Speed',
       intuition:
         'Horizontal velocity vx stays constant while vy drops at 9.8 m/s^2. Speed follows a smooth U-shape that dips to vx at the peak—never hitting zero unless launched straight up.',
+      keyPoints: [
+        String.raw`Horizontal motion has zero acceleration ($a_x = 0$, $v_x = v_0\cos\theta_0$ constant), while vertical motion is pure free fall ($a_y = -g$, $v_{y0} = v_0\sin\theta_0$).`,
+        String.raw`At the apex, $v_y = 0$, so the projectile's speed reaches its minimum value $v_{\text{apex}} = v_0\cos\theta_0$—not zero—while acceleration remains $g$ downward.`,
+        String.raw`On level ground, flight time $T = 2v_{y0}/g$ and max height $H = v_{y0}^2/(2g)$ depend solely on the vertical launch component $v_{y0}$.`,
+      ],
+      whenToUse:
+        'Use this for angled launches from flat ground when asked for apex speed, maximum height, total flight time, or speed-vs-time graphs.',
+      examTrap:
+        String.raw`Don't set speed equal to zero at the top of a 2D arc—only $v_y = 0$ at the apex, while horizontal speed $v_x = v_0\cos\theta_0$ continues unchanged.`,
       featuredEquation: String.raw`$$v_{\text{apex}} = v_0\cos\theta_0, \quad H = \frac{(v_0\sin\theta_0)^2}{2g}$$`,
       symbols: [
         {
@@ -145,6 +163,15 @@ export const unit2: UnitData = {
       title: 'Complementary Angles & Range Scaling',
       intuition:
         'Launch angles summing to 90 deg give identical level-ground range because sin(2 theta) = sin(2(90-theta)). Doubling launch speed quadruples both max height and range.',
+      keyPoints: [
+        String.raw`Level-ground range $R = \frac{v_0^2\sin(2\theta)}{g}$ peaks at $\theta = 45^\circ$ (where $\sin 90^\circ = 1$) and scales quadratically with launch speed ($R \propto v_0^2$).`,
+        String.raw`Complementary angles ($\theta_1 + \theta_2 = 90^\circ$, like $25^\circ$ and $65^\circ$) produce identical level-ground range because $\sin(2\theta_1) = \sin(2\theta_2)$.`,
+        'Between two complementary angles with the same range, the higher angle reaches a greater apex height and stays in the air longer.',
+      ],
+      whenToUse:
+        'Use this when comparing ranges, flight times, or heights of projectiles launched from and landing on level ground at different speeds or angles.',
+      examTrap:
+        String.raw`Only apply $R = \frac{v_0^2\sin(2\theta)}{g}$ when launch and landing heights are equal—if launching off a cliff or onto a roof, the range formula fails.`,
       featuredEquation: String.raw`$$R = \frac{v_0^2 \sin(2\theta)}{g}$$`,
       symbols: [
         {
@@ -175,6 +202,15 @@ export const unit2: UnitData = {
       title: 'Horizontal Launch from Height h',
       intuition:
         'A ball rolled off a cliff or roof starts with vy0 = 0, so it hits the ground at the exact same time as a ball dropped from rest from the same height.',
+      keyPoints: [
+        String.raw`A horizontal launch means $\theta_0 = 0^\circ$, so $v_{y0} = 0$ and $v_{x0} = v_0$; vertical drop time $t = \sqrt{2h/g}$ depends only on height $h$, not horizontal speed.`,
+        String.raw`Horizontal distance traveled before impact is $x = v_{0x} t = v_0 \sqrt{2h/g}$, so doubling launch speed doubles horizontal range from the same cliff.`,
+        String.raw`Impact speed combines both perpendicular components: $v_{\text{impact}} = \sqrt{v_x^2 + v_y^2} = \sqrt{v_0^2 + 2gh}$.`,
+      ],
+      whenToUse:
+        'Use this whenever an object rolls off a table, cliff, or horizontal ramp ($\theta_0 = 0^\circ$) and falls a known vertical height $h$.',
+      examTrap:
+        String.raw`Don't think a faster horizontal launch stays in the air longer—air time depends strictly on vertical drop $h$, so a dropped ball and a horizontally fired ball hit simultaneously.`,
       featuredEquation: String.raw`$$t = \sqrt{\frac{2h}{g}}, \quad x = v_{0x} t$$`,
       symbols: [
         {
@@ -205,6 +241,15 @@ export const unit2: UnitData = {
       title: 'Quadratic Flight Time for Cliff & Roof Landings',
       intuition:
         'When landing height y differs from y0, set y = y0 + vy0*t - 4.9t^2. Two positive roots for a higher roof mean passing that height on the way up, then landing on the way down.',
+      keyPoints: [
+        String.raw`When $y \ne y_0$, substitute $\Delta y = y - y_0$ into $\Delta y = v_{y0}t - \frac{1}{2}gt^2$ to form a quadratic in $t$ ($4.9t^2 - v_{y0}t + \Delta y = 0$).`,
+        'If landing on a lower surface ($\Delta y < 0$), one root is negative (unphysical) and one is positive; take the positive root for flight time.',
+        'If landing on a higher roof ($\Delta y > 0$), two positive roots appear: the smaller root is passing roof level on the way up, and the larger root is landing on the way down.',
+      ],
+      whenToUse:
+        'Use this whenever a projectile is launched at an angle from an elevated cliff or toward a target at a different height ($y \ne y_0$).',
+      examTrap:
+        'When landing on a higher roof, do not pick the smaller positive time root—the projectile must pass roof height on the way up before landing on the roof on the way down.',
       featuredEquation: String.raw`$$t = \frac{v_{y0} \pm \sqrt{v_{y0}^2 - 19.6(y - y_0)}}{9.8}$$`,
       symbols: [
         {
@@ -235,6 +280,15 @@ export const unit2: UnitData = {
       title: 'Azimuth (000°-360°) & High/Low Elevation Targeting',
       intuition:
         'Compute Delta E and Delta N to find horizontal range d and quadrant azimuth clockwise from North. Then solve sin(2 theta) = gR/v^2 for both low (fast) and high (wall-clearing) shots.',
+      keyPoints: [
+        String.raw`Azimuth bearings are measured clockwise from North ($000^\circ$ = N, $090^\circ$ = E, $180^\circ$ = S, $270^\circ$ = W); find $\text{ref} = \tan^{-1}(|\Delta E|/|\Delta N|)$ and convert by quadrant.`,
+        String.raw`From $\sin(2\theta) = gR/v^2$, if $gR/v^2 > 1$ the target is out of range; otherwise you get a fast low angle $\theta_{\text{low}}$ and a lobbed high angle $\theta_{\text{high}} = 90^\circ - \theta_{\text{low}}$.`,
+        'Choose the high elevation angle whenever the projectile must clear a mid-path wall or obstacle, and verify its height at the wall distance $x_{\text{wall}}$.',
+      ],
+      whenToUse:
+        'Use this for 3D targeting problems giving East/North coordinates, azimuth bearings, or requiring a projectile to clear an intermediate wall.',
+      examTrap:
+        'Don\'t measure azimuth counterclockwise from the $+x$ (East) axis like standard math polar angles—azimuth always starts at North ($000^\circ$) and sweeps clockwise.',
       featuredEquation: String.raw`$$\theta_{\text{low}} = \frac{1}{2}\sin^{-1}\!\left(\frac{gR}{v^2}\right), \quad \theta_{\text{high}} = 90^\circ - \theta_{\text{low}}$$`,
       symbols: [
         {

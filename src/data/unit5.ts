@@ -75,6 +75,15 @@ export const unit5: UnitData = {
       subtopicId: 'u5-st1',
       title: String.raw`Work, $F$-$x$ Area & Zero-Work Perpendicular Forces`,
       intuition: String.raw`Only the force component parallel to displacement does work. The area under an $F(x)$ graph equals work; if $\vec{F}$ is perpendicular to $\vec{v}$ (as in uniform circular motion), $W = 0$ and kinetic energy stays constant.`,
+      keyPoints: [
+        String.raw`Mechanical work $W = F d \cos\theta$ transfers energy into or out of a system: parallel forces ($\theta = 0^\circ$) do positive work, opposing forces ($\theta = 180^\circ$) do negative work, and perpendicular forces ($\theta = 90^\circ$) do zero work.`,
+        String.raw`When a force varies with position, compute work as the signed area under the $F(x)$ graph; for a spring ($F = kx$), the triangular area gives $W = \frac{1}{2}kx^2$.`,
+        String.raw`Power $P = \frac{W}{\Delta t} = F v \cos\theta$ measures how fast work is done—pushing at constant velocity against friction requires $P = F_{\text{app}} v$.`,
+      ],
+      whenToUse:
+        String.raw`Use this whenever a problem gives a force over a displacement, an $F(x)$ graph, or asks for power $P$ at a given speed.`,
+      examTrap:
+        String.raw`Don't assign nonzero work to centripetal force or normal force on a flat surface—any force perpendicular to instantaneous velocity $\vec{v}$ does zero work.`,
       featuredEquation: String.raw`$$W = F d \cos\theta = \text{Area}_{F\text{-}x}$$`,
       symbols: [
         {
@@ -116,6 +125,15 @@ export const unit5: UnitData = {
       subtopicId: 'u5-st2',
       title: 'Work-Energy Theorem & Sign of Net Work',
       intuition: String.raw`$W_{\text{net}}$ equals $\Delta K = \frac{1}{2}m(v_f^2 - v_i^2)$, which depends on SPEED squared rather than velocity direction. If an object slows to $0$ and reverses to $-v_i$, net work is zero.`,
+      keyPoints: [
+        String.raw`The Work-Energy Theorem states $W_{\text{net}} = \Delta K = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_i^2$, where $W_{\text{net}}$ sums the work of ALL forces acting on the object.`,
+        String.raw`Kinetic energy is a scalar proportional to speed squared ($v^2$), so reversing direction from $+v$ to $-v$ produces $\Delta K = 0$ and $W_{\text{net}} = 0$.`,
+        String.raw`Net work is positive whenever speed increases (even from $-4\text{ m/s}$ to $-8\text{ m/s}$), negative whenever speed decreases, and zero at constant speed.`,
+      ],
+      whenToUse:
+        'Use this when you need to relate net force and displacement directly to a change in speed without needing time $t$.',
+      examTrap:
+        String.raw`Don't plug signed velocities into $W_{\text{net}}$ thinking $-8\text{ m/s}$ has less kinetic energy than $-4\text{ m/s}$—because $K = \frac{1}{2}mv^2$, speed (not velocity sign) sets $K$.`,
       featuredEquation: String.raw`$$W_{\text{net}} = \frac{1}{2}m v_f^2 - \frac{1}{2}m v_i^2$$`,
       symbols: [
         {
@@ -154,6 +172,15 @@ export const unit5: UnitData = {
       subtopicId: 'u5-st2',
       title: 'Energy Conservation vs. Friction Stopping Distance',
       intuition: String.raw`With gravity, springs, and friction, track initial $K + U_g + U_s$ plus negative friction work ($-\mu_k mg D$) to reach final energy. Friction stopping distance scales with $v_0^2$.`,
+      keyPoints: [
+        String.raw`Choose your system first: in a block-Earth-spring system, gravity ($U_g = mgh$) and springs ($U_s = \frac{1}{2}kx^2$) are internal conservative energies, while friction dissipates mechanical energy via $W_{\text{nc}} = -f_k D$.`,
+        String.raw`In multi-block pulley systems, internal tension does zero net work on the 2-block system (positive work on one block cancels negative work on the other), so only external gravity and friction change total $K$.`,
+        String.raw`For rough-surface braking, $\frac{1}{2}mv_0^2 = \mu_k mg D$ gives $D = \frac{v_0^2}{2\mu_k g}$—doubling speed quadruples stopping distance regardless of mass.`,
+      ],
+      whenToUse:
+        'Use this for roller coasters, springs, pendulums, and rough-patch braking where height, compression, and speed trade off.',
+      examTrap:
+        String.raw`Don't forget to include $-\mu_k mg\cos\theta \cdot D$ when sliding on a rough incline, and don't double-count gravity as both $mgh$ and $W_g$.`,
       featuredEquation: String.raw`$$\frac{1}{2}m v_0^2 - \mu_k m g D = 0 \implies D = \frac{v_0^2}{2\mu_k g}$$`,
       symbols: [
         {
@@ -192,6 +219,15 @@ export const unit5: UnitData = {
       subtopicId: 'u5-st3',
       title: '1D Collisions & Momentum Conservation',
       intuition: String.raw`In any collision with zero net external impulse, total momentum $m_1 v_1 + m_2 v_2$ is conserved. Only elastic collisions also conserve mechanical kinetic energy.`,
+      keyPoints: [
+        String.raw`Linear momentum $\vec{p} = m\vec{v}$ is a vector (signs matter!) and is conserved in EVERY isolated collision—elastic, inelastic, or explosive.`,
+        String.raw`In a completely inelastic collision (objects stick together), $v_f = \frac{m_1 v_{1i} + m_2 v_{2i}}{m_1 + m_2}$, and the maximum possible kinetic energy is converted to heat and deformation.`,
+        String.raw`Only elastic collisions conserve both momentum AND kinetic energy ($\sum K_i = \sum K_f$); bouncing apart does not automatically mean elastic unless $K$ is stated to be conserved.`,
+      ],
+      whenToUse:
+        'Use this whenever two carts, balls, or blocks collide, stick together, or push apart in an explosion.',
+      examTrap:
+        String.raw`Never drop the minus sign on opposite-direction velocities in $m_1 v_{1i} + m_2 v_{2i}$, and never assume kinetic energy is conserved in an inelastic collision.`,
       featuredEquation: String.raw`$$m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}$$`,
       symbols: [
         {
@@ -224,6 +260,15 @@ export const unit5: UnitData = {
       subtopicId: 'u5-st3',
       title: String.raw`Impulse-Momentum Theorem & $F(t)$ Area`,
       intuition: String.raw`Impulse equals the area under a Force vs. Time graph and directly equals the object's change in momentum $\Delta p$.`,
+      keyPoints: [
+        String.raw`Impulse $\vec{J} = \vec{F}_{\text{avg}}\Delta t = \Delta \vec{p} = m(\vec{v}_f - \vec{v}_i)$ equals the signed area under a Force-vs-Time graph.`,
+        String.raw`Crumple zones and airbags deliver the same $\Delta p$ over a longer collision time $\Delta t$, dramatically reducing peak impact force $F_{\text{avg}} = \Delta p / \Delta t$.`,
+        String.raw`During any collision between two objects, Newton's 3rd Law guarantees they receive equal-magnitude, opposite-direction impulses ($J_{1\text{ on }2} = -J_{2\text{ on }1}$), regardless of their masses.`,
+      ],
+      whenToUse:
+        String.raw`Use this when given a Force-vs-Time graph $F(t)$, collision duration $\Delta t$, or asked to compare momentum changes between colliding carts.`,
+      examTrap:
+        String.raw`Don't think the lighter cart receives a larger impulse in a collision—both carts experience equal impulse magnitude; the lighter cart just has a larger velocity change $\Delta v = J/m$.`,
       featuredEquation: String.raw`$$J = \text{Area}_{F\text{-}t} = \Delta p = m(v_f - v_i)$$`,
       symbols: [
         {
@@ -258,6 +303,15 @@ export const unit5: UnitData = {
       subtopicId: 'u5-st4',
       title: 'Rotational Kinematics & Rolling Disk Friction',
       intuition: String.raw`Rotational equations mirror linear ones ($\theta, \omega, \alpha$). For a disk rolling down an incline without slipping, static friction acts up the ramp to generate the torque that increases angular speed.`,
+      keyPoints: [
+        String.raw`Rotational kinematics mirrors linear Big-4 equations with $\theta \leftrightarrow x$, $\omega \leftrightarrow v$, and $\alpha \leftrightarrow a$; remember $1\text{ revolution} = 2\pi\text{ rad}$.`,
+        String.raw`Rolling without slipping links linear and angular motion via $v_{\text{cm}} = \omega R$ and $a_{\text{cm}} = \alpha R$, splitting total kinetic energy into translational ($\frac{1}{2}mv^2$) plus rotational ($\frac{1}{2}I\omega^2$).`,
+        String.raw`A solid disk rolling down a ramp needs static friction pointing UP the incline to provide the clockwise torque $\tau = f_s R = I\alpha$ that spins it faster.`,
+      ],
+      whenToUse:
+        'Use this for spinning disks, flywheels, or rolling spheres/cylinders accelerating down a ramp without slipping.',
+      examTrap:
+        String.raw`Don't plug revolutions directly into $\omega^2 = \omega_0^2 + 2\alpha\Delta\theta$ without converting to radians ($2\pi\text{ rad/rev}$), and remember static friction does zero work when rolling without slipping.`,
       featuredEquation: String.raw`$$\omega^2 = \omega_0^2 + 2\alpha\Delta\theta$$`,
       symbols: [
         {

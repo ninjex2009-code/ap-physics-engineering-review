@@ -76,10 +76,10 @@ export function EnergyMomentumLab({ config }: { config: EnergyMomentumLabConfig 
 
     return (
       <LabFrame title={config.title} caption={config.caption} onReset={reset}>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#EAEAEA] bg-[#FFFFFF]">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#DFE3EB] bg-[#FFFFFF]">
           {/* Axes */}
-          <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#EAEAEA" strokeWidth="1" />
-          <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#111111" strokeWidth="1.2" />
+          <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#DFE3EB" strokeWidth="1" />
+          <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#0B0C0E" strokeWidth="1.2" />
 
           {/* Shaded Impulse Area F(t) */}
           <polygon
@@ -91,11 +91,11 @@ export function EnergyMomentumLab({ config }: { config: EnergyMomentumLabConfig 
           <text x={padL + plotW / 2} y={(peakY + H - padB) / 2 + 8} textAnchor="middle" fontSize="11" fill="#1D5D9B" fontFamily="monospace" fontWeight="600">
             Area = J = {Math.abs(impulseJ).toFixed(1)} N·s
           </text>
-          <text x={padL + plotW / 2} y={peakY - 7} textAnchor="middle" fontSize="10" fill="#111111" fontFamily="monospace">
+          <text x={padL + plotW / 2} y={peakY - 7} textAnchor="middle" fontSize="10" fill="#0B0C0E" fontFamily="monospace">
             F_peak ≈ {fPeak.toFixed(0)} N (Δt = {(dt * 1000).toFixed(0)} ms)
           </text>
-          <text x={padL - 6} y={padT + 10} textAnchor="end" fontSize="9.5" fill="#6E6D6A" fontFamily="monospace">F (N)</text>
-          <text x={W - padR} y={H - 10} textAnchor="end" fontSize="9.5" fill="#6E6D6A" fontFamily="monospace">t (s)</text>
+          <text x={padL - 6} y={padT + 10} textAnchor="end" fontSize="9.5" fill="#454952" fontFamily="monospace">F (N)</text>
+          <text x={W - padR} y={H - 10} textAnchor="end" fontSize="9.5" fill="#454952" fontFamily="monospace">t (s)</text>
         </svg>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
@@ -105,7 +105,7 @@ export function EnergyMomentumLab({ config }: { config: EnergyMomentumLabConfig 
           <ReadoutChip label="KE Loss" value={`${Math.max(0, keBefore - keAfter).toFixed(1)} J`} tone={restitution === 1 ? 'emerald' : 'coral'} />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-3 pt-3 border-t border-[#EAEAEA]">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-3 pt-3 border-t border-[#DFE3EB]">
           <SliderControl label="m₁" value={m1} min={1} max={10} step={0.5} unit="kg" onChange={setM1} />
           <SliderControl label="v₁" value={v1} min={-10} max={10} step={0.5} unit="m/s" onChange={setV1} />
           <SliderControl label="m₂" value={m2} min={1} max={10} step={0.5} unit="kg" onChange={setM2} />
@@ -129,7 +129,7 @@ export function EnergyMomentumLab({ config }: { config: EnergyMomentumLabConfig 
     { label: 'K', value: kE, color: '#1D5D9B', bg: '#EBF4FF' },
     { label: 'U_g', value: uG, color: '#2B5B2E', bg: '#EDF3EC' },
     { label: 'U_s', value: uS, color: '#8F5E00', bg: '#FBF3DB' },
-    { label: 'W_ext', value: wInput, color: '#111111', bg: '#F7F6F3' },
+    { label: 'W_ext', value: wInput, color: '#0B0C0E', bg: '#F7F6F3' },
     { label: 'E_th', value: eTh, color: '#9F2F2D', bg: '#FDEBEC' },
   ]
 
@@ -141,9 +141,9 @@ export function EnergyMomentumLab({ config }: { config: EnergyMomentumLabConfig 
 
   return (
     <LabFrame title={config.title} caption={config.caption} onReset={reset}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#EAEAEA] bg-[#FFFFFF]">
-        <line x1={padL} y1={H - padB} x2={W - 20} y2={H - padB} stroke="#111111" strokeWidth="1.2" />
-        <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#EAEAEA" strokeWidth="1" />
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#DFE3EB] bg-[#FFFFFF]">
+        <line x1={padL} y1={H - padB} x2={W - 20} y2={H - padB} stroke="#0B0C0E" strokeWidth="1.2" />
+        <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#DFE3EB" strokeWidth="1" />
 
         {bars.map((b, idx) => {
           const slotW = (W - padL - 20) / bars.length
@@ -157,7 +157,7 @@ export function EnergyMomentumLab({ config }: { config: EnergyMomentumLabConfig 
               <text x={x + barW / 2} y={y - 6} textAnchor="middle" fontSize="9.5" fill={b.color} fontFamily="monospace" fontWeight="600">
                 {b.value.toFixed(0)} J
               </text>
-              <text x={x + barW / 2} y={H - 12} textAnchor="middle" fontSize="10.5" fill="#111111" fontFamily="monospace">
+              <text x={x + barW / 2} y={H - 12} textAnchor="middle" fontSize="10.5" fill="#0B0C0E" fontFamily="monospace">
                 {b.label}
               </text>
             </g>
@@ -172,7 +172,7 @@ export function EnergyMomentumLab({ config }: { config: EnergyMomentumLabConfig 
         <ReadoutChip label="Total Energy" value={`${totalE.toFixed(1)} J`} />
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-3 pt-3 border-t border-[#EAEAEA]">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-3 pt-3 border-t border-[#DFE3EB]">
         <SliderControl label="Mass m" value={mass} min={1} max={12} step={0.5} unit="kg" onChange={setMass} />
         <SliderControl label="Speed v" value={speed} min={0} max={15} step={0.5} unit="m/s" onChange={setSpeed} />
         <SliderControl label="Height h" value={height} min={0} max={10} step={0.5} unit="m" onChange={setHeight} />
@@ -373,21 +373,21 @@ export function FunctionExplorerLab({ config }: { config: FunctionExplorerLabCon
 
   return (
     <LabFrame title={config.title} caption={config.caption} onReset={reset}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#EAEAEA] bg-[#FFFFFF]">
-        <rect x={padL} y={padT} width={plotW} height={plotH} fill="#FFFFFF" stroke="#EAEAEA" />
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#DFE3EB] bg-[#FFFFFF]">
+        <rect x={padL} y={padT} width={plotW} height={plotH} fill="#FFFFFF" stroke="#DFE3EB" />
         {zeroY >= padT && zeroY <= padT + plotH && (
-          <line x1={padL} y1={zeroY} x2={padL + plotW} y2={zeroY} stroke="#EAEAEA" strokeDasharray="3 3" />
+          <line x1={padL} y1={zeroY} x2={padL + plotW} y2={zeroY} stroke="#DFE3EB" strokeDasharray="3 3" />
         )}
-        <path d={pathD} fill="none" stroke="#111111" strokeWidth="2.2" />
+        <path d={pathD} fill="none" stroke="#0B0C0E" strokeWidth="2.2" />
 
         {/* Operating point */}
         <line x1={mapX(opX)} y1={padT} x2={mapX(opX)} y2={padT + plotH} stroke="#1D5D9B" strokeDasharray="3 3" />
         <circle cx={mapX(opX)} cy={mapY(opY)} r="5" fill="#1D5D9B" stroke="#FFFFFF" strokeWidth="1.5" />
 
-        <text x={padL - 6} y={padT + 10} textAnchor="end" fontSize="9.5" fill="#6E6D6A" fontFamily="monospace">
+        <text x={padL - 6} y={padT + 10} textAnchor="end" fontSize="9.5" fill="#454952" fontFamily="monospace">
           {config.yLabel}
         </text>
-        <text x={padL + plotW} y={H - 10} textAnchor="end" fontSize="9.5" fill="#6E6D6A" fontFamily="monospace">
+        <text x={padL + plotW} y={H - 10} textAnchor="end" fontSize="9.5" fill="#454952" fontFamily="monospace">
           {config.xLabel} {config.xUnit ? `(${config.xUnit})` : ''}
         </text>
       </svg>
@@ -405,7 +405,7 @@ export function FunctionExplorerLab({ config }: { config: FunctionExplorerLabCon
         {note && <ReadoutChip label="Regime" value={note} tone="emerald" />}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 pt-3 border-t border-[#EAEAEA]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 pt-3 border-t border-[#DFE3EB]">
         <SliderControl label={meta.pALabel} value={pA} min={meta.pAMin} max={meta.pAMax} step={meta.pAStep} onChange={setPA} />
         <SliderControl label={meta.pBLabel} value={pB} min={meta.pBMin} max={meta.pBMax} step={meta.pBStep} onChange={setPB} />
         <SliderControl

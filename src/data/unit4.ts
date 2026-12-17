@@ -5,7 +5,7 @@ export const unit4: UnitData = {
   number: 4,
   title: 'Circular Motion & Universal Gravitation',
   subtitle:
-    'Centripetal acceleration, flat curves, vertical loops & Ferris wheels, gravitational fields, binary stars & orbital U_g',
+    'Centripetal acceleration, flat curves, vertical loops & Ferris wheels, gravitational fields, binary stars & orbital $U_g$',
   estimatedMinutes: 20,
   canvasSources: [
     '188540: AP_UCM_2026.pptx.pdf (61 slides) & AP_UNIT_4_UCM_2019.pptx',
@@ -46,7 +46,7 @@ export const unit4: UnitData = {
     },
     {
       id: 'u4-st3',
-      title: 'Universal Gravitation, Binary Orbits & Gravitational U_g',
+      title: 'Universal Gravitation, Binary Orbits & Gravitational $U_g$',
       canvasReferences: [
         '188540: AP_UCM_2026.pptx.pdf (Gravitation)',
         'AP Classroom: R1 Q9; R2 Q6, Q8, Q14; R3 Q15',
@@ -67,6 +67,15 @@ export const unit4: UnitData = {
       title: 'Centripetal Acceleration & Direction of Net Force',
       intuition:
         'In uniform circular motion, speed is constant while velocity direction continuously turns inward. Acceleration and net force always point radially toward the center of the circle.',
+      keyPoints: [
+        String.raw`Even at constant speed, turning requires centripetal acceleration $a_c = \frac{v^2}{r} = \omega^2 r$ directed radially inward toward the circle's center.`,
+        String.raw`Centripetal force ($F_c = m a_c$) is NOT a separate force to draw on an FBD—it is the net inward sum of real forces like static friction, tension, or gravity.`,
+        String.raw`Doubling speed $v$ at fixed radius quadruples $a_c$ ($4\times$), while doubling angular speed $\omega$ at fixed radius also quadruples $a_c$.`,
+      ],
+      whenToUse:
+        'Use this whenever an object travels in a circle at constant speed (turntable, orbit, centrifuge) and you need acceleration direction or force scaling.',
+      examTrap:
+        'Never draw "centripetal force" or "centrifugal force" as an extra arrow on a free-body diagram—identify the real physical force pointing inward.',
       featuredEquation: String.raw`$$a_c = \frac{v^2}{r} = \omega^2 r$$`,
       symbols: [
         {
@@ -106,6 +115,15 @@ export const unit4: UnitData = {
       subtopicId: 'u4-st1',
       title: 'Flat Curve Maximum Safe Speed',
       intuition: String.raw`On a flat road, static friction toward the turn's center provides $mv^2/r$. Mass cancels, leaving maximum safe speed proportional to $\sqrt{\mu_s g r}$.`,
+      keyPoints: [
+        String.raw`On a flat curve, static friction $f_s \le \mu_s mg$ provides the inward centripetal force $\frac{mv^2}{r}$ so the tires don't skid outward.`,
+        String.raw`Setting $\mu_s mg = \frac{mv_{\max}^2}{r}$ cancels mass $m$, giving $v_{\max} = \sqrt{\mu_s g r}$—heavy trucks and light cars share the same max curve speed.`,
+        String.raw`Static (not kinetic) friction keeps tires rolling without slipping; once a car skids, $\mu_k < \mu_s$ takes over and traction drops.`,
+      ],
+      whenToUse:
+        'Use this when a car, bike, or coin rounds a flat unbanked turn without slipping and you need maximum safe speed or required $\mu_s$.',
+      examTrap:
+        'Don\'t use $\mu_k$ for a car turning without skidding, and don\'t think heavier cars can take a flat turn faster—mass cancels out of $v_{\max} = \sqrt{\mu_s g r}$.',
       featuredEquation: String.raw`$$v_{\max} = \sqrt{\mu_s g r}$$`,
       symbols: [
         {
@@ -140,6 +158,15 @@ export const unit4: UnitData = {
       subtopicId: 'u4-st2',
       title: 'Vertical Loops, Dips & Ferris Wheels',
       intuition: String.raw`At the bottom of a circular dip or Ferris wheel, normal force must support weight AND accelerate the rider upward toward the center, so $F_N = mg + mv^2/r > mg$.`,
+      keyPoints: [
+        String.raw`At the bottom of a loop, dip, or pendulum swing, the center is ABOVE you, so $\sum F_{\text{in}} = F_N - mg = \frac{mv^2}{r} \implies F_N = mg + \frac{mv^2}{r} > mg$.`,
+        String.raw`At the top of a Ferris wheel or hill (center BELOW you), gravity points inward: $mg - F_N = \frac{mv^2}{r}$, so $F_N = mg - \frac{mv^2}{r} < mg$.`,
+        String.raw`At the top of an upside-down roller-coaster loop, both $mg$ and $F_N$ point downward toward the center: $F_N + mg = \frac{mv^2}{r}$, with minimum speed $v_{\min} = \sqrt{gr}$ when $F_N = 0$.`,
+      ],
+      whenToUse:
+        'Use this at the top or bottom of a Ferris wheel, roller-coaster loop, road dip, or swinging pendulum to find normal force or tension.',
+      examTrap:
+        'Don\'t swap the signs in $F_N - mg = mv^2/r$—always define "toward the center of the circle" as positive so the signs follow automatically.',
       featuredEquation: String.raw`$$F_{N,\text{bottom}} = mg + \frac{mv^2}{r}, \quad F_{N,\text{top}} = mg - \frac{mv^2}{r}$$`,
       symbols: [
         {
@@ -172,6 +199,15 @@ export const unit4: UnitData = {
       subtopicId: 'u4-st3',
       title: 'Inverse-Square Gravity & Planetary g Ratios',
       intuition: String.raw`Surface gravity $g = GM/R^2$ scales linearly with planet mass $M$ and inversely with radius squared $R^2$. Above a moon of radius $R$, gravity never turns off—it weakens as $1/r^2$.`,
+      keyPoints: [
+        String.raw`Gravitational field strength $g = \frac{GM}{r^2}$ is independent of the test mass $m$ placed in it and follows the inverse-square law with center-to-center distance $r$.`,
+        String.raw`For planet ratio problems, use proportional scaling: $g \propto \frac{M}{R^2}$, so doubling both $M$ and $R$ cuts surface gravity in half ($\frac{2}{2^2} = \frac{1}{2}$).`,
+        String.raw`Altitude $h$ above a planet's surface is NOT $r$—always add the planet's radius so $r = R + h$.`,
+      ],
+      whenToUse:
+        'Use this when comparing surface gravity across planets, finding gravitational force at altitude $h$, or analyzing $1/r^2$ field graphs.',
+      examTrap:
+        'Don\'t plug altitude $h$ directly into $g = GM/r^2$—always measure $r$ from the planet\'s center ($r = R + h$), and remember $g$ never drops to zero in orbit.',
       featuredEquation: String.raw`$$g = \frac{GM}{R^2}$$`,
       symbols: [
         {
@@ -206,6 +242,15 @@ export const unit4: UnitData = {
       subtopicId: 'u4-st3',
       title: 'Binary Star Orbits Around Center of Mass',
       intuition: String.raw`Two equal stars of mass $M$ separated by $D$ orbit their midpoint at radius $r = D/2$. Equate gravitational force $GM^2/D^2$ to centripetal force $Mv^2/(D/2)$.`,
+      keyPoints: [
+        String.raw`In an equal-mass binary star system, both stars orbit their shared center of mass at the midpoint, giving each star an orbit radius $r = D/2$.`,
+        String.raw`Newton's Law of Gravitation still uses the full center-to-center separation $D$ in the denominator: $F_g = \frac{GM^2}{D^2}$.`,
+        String.raw`Setting $\frac{GM^2}{D^2} = \frac{Mv^2}{D/2}$ yields orbital speed $v = \sqrt{\frac{GM}{2D}}$—notice the factor of $2$ in the denominator.`,
+      ],
+      whenToUse:
+        'Use this whenever two stars or planets of comparable mass orbit their common center of mass at separation $D$.',
+      examTrap:
+        'Don\'t use $D$ as the orbit radius in $Mv^2/r$ or $D/2$ in $GM^2/r^2$—gravitational force uses separation $D$, while circular motion uses orbit radius $D/2$.',
       featuredEquation: String.raw`$$\frac{GM^2}{D^2} = \frac{Mv^2}{D/2} \implies v = \sqrt{\frac{GM}{2D}}$$`,
       symbols: [
         {
@@ -242,6 +287,15 @@ export const unit4: UnitData = {
       subtopicId: 'u4-st3',
       title: 'Multi-Body Gravitational Potential Energy U_g',
       intuition: String.raw`System gravitational potential energy is the sum of $-Gm_i m_j / r_{ij}$ over every unique pair of masses. Remember the negative sign!`,
+      keyPoints: [
+        String.raw`Universal gravitational potential energy $U_g = -\frac{Gm_1 m_2}{r}$ is always negative (zero at $r \to \infty$), meaning bound systems have negative energy and require positive work to separate.`,
+        String.raw`For a multi-body system, sum $U_g$ over every unique pair of masses—for $3$ masses there are $3$ pairs: $(1,2)$, $(1,3)$, and $(2,3)$.`,
+        String.raw`As two masses move farther apart ($r$ increases), $-\frac{Gm_1 m_2}{r}$ becomes less negative, so $U_g$ INCREASES ($\Delta U_g > 0$).`,
+      ],
+      whenToUse:
+        'Use this for multi-star or planet-satellite configurations where $r$ changes significantly (escape speed, elliptical orbits, or triangular mass arrangements).',
+      examTrap:
+        'Don\'t drop the minus sign in $U_g = -Gm_1 m_2/r$ or double-count pairs—a 3-mass triangle has 3 unique pairs, not 6, and increasing $r$ makes $U_g$ increase toward zero.',
       featuredEquation: String.raw`$$U_{g,\text{sys}} = -\left(\frac{Gm^2}{r} + \frac{2GMm}{r}\right)$$`,
       symbols: [
         {

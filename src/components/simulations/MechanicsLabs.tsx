@@ -92,16 +92,16 @@ export function KinematicsLab({ config }: { config: KinematicsLabConfig }) {
 
   return (
     <LabFrame title={config.title} caption={config.caption} onReset={reset}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#EAEAEA] bg-[#FBFBFA]">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#DFE3EB] bg-[#F5F7FA]">
         {rows.map((r, i) => {
           const zeroVal = i === 0 ? mapY(0, xMin, xMax, r.yTop, r.h) : i === 1 ? vZeroY : mapY(0, aMin, aMax, r.yTop, r.h)
           return (
             <g key={r.label}>
-              <rect x={padL} y={r.yTop} width={plotW} height={r.h} fill="#FFFFFF" stroke="#EAEAEA" />
+              <rect x={padL} y={r.yTop} width={plotW} height={r.h} fill="#FFFFFF" stroke="#DFE3EB" />
               {zeroVal >= r.yTop && zeroVal <= r.yTop + r.h && (
-                <line x1={padL} y1={zeroVal} x2={padL + plotW} y2={zeroVal} stroke="#EAEAEA" strokeDasharray="3 3" />
+                <line x1={padL} y1={zeroVal} x2={padL + plotW} y2={zeroVal} stroke="#DFE3EB" strokeDasharray="3 3" />
               )}
-              <text x={padL - 6} y={r.yTop + r.h / 2 + 3} textAnchor="end" fontSize="10" fill="#6E6D6A" fontFamily="monospace">
+              <text x={padL - 6} y={r.yTop + r.h / 2 + 3} textAnchor="end" fontSize="10" fill="#454952" fontFamily="monospace">
                 {r.label}
               </text>
             </g>
@@ -112,7 +112,7 @@ export function KinematicsLab({ config }: { config: KinematicsLabConfig }) {
         <polygon points={vAreaPoints} fill="#EBF4FF" opacity={0.85} />
 
         {/* Curves */}
-        <path d={xPath} fill="none" stroke="#111111" strokeWidth="2" />
+        <path d={xPath} fill="none" stroke="#0B0C0E" strokeWidth="2" />
         <path d={vPath} fill="none" stroke="#1D5D9B" strokeWidth="2" />
         <line x1={padL} y1={aY} x2={padL + plotW} y2={aY} stroke="#2B5B2E" strokeWidth="2" />
 
@@ -128,16 +128,16 @@ export function KinematicsLab({ config }: { config: KinematicsLabConfig }) {
         />
 
         {/* Scrubbable time vertical hairline */}
-        <line x1={curX} y1={10} x2={curX} y2={236} stroke="#6E6D6A" strokeWidth="1" strokeDasharray="2 2" />
-        <circle cx={curX} cy={curXY} r="4" fill="#111111" />
+        <line x1={curX} y1={10} x2={curX} y2={236} stroke="#454952" strokeWidth="1" strokeDasharray="2 2" />
+        <circle cx={curX} cy={curXY} r="4" fill="#0B0C0E" />
         <circle cx={curX} cy={curVY} r="4" fill="#1D5D9B" />
         <circle cx={curX} cy={aY} r="4" fill="#2B5B2E" />
 
-        <text x={padL} y={252} fontSize="10" fill="#6E6D6A" fontFamily="monospace">0 s</text>
-        <text x={curX} y={252} textAnchor="middle" fontSize="10" fill="#111111" fontFamily="monospace">
+        <text x={padL} y={252} fontSize="10" fill="#454952" fontFamily="monospace">0 s</text>
+        <text x={curX} y={252} textAnchor="middle" fontSize="10" fill="#0B0C0E" fontFamily="monospace">
           t={t.toFixed(1)}s
         </text>
-        <text x={padL + plotW} y={252} textAnchor="end" fontSize="10" fill="#6E6D6A" fontFamily="monospace">
+        <text x={padL + plotW} y={252} textAnchor="end" fontSize="10" fill="#454952" fontFamily="monospace">
           {tMax} s
         </text>
       </svg>
@@ -149,7 +149,7 @@ export function KinematicsLab({ config }: { config: KinematicsLabConfig }) {
         <ReadoutChip label="a(t)" value={`${a.toFixed(2)} m/s²`} tone="emerald" />
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3 pt-3 border-t border-[#EAEAEA]">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3 pt-3 border-t border-[#DFE3EB]">
         <SliderControl label="x₀" value={x0} min={-10} max={10} step={1} unit="m" onChange={setX0} />
         <SliderControl label="v₀" value={v0} min={-10} max={12} step={0.5} unit="m/s" onChange={setV0} />
         <SliderControl label="a" value={a} min={-5} max={5} step={0.5} unit="m/s²" onChange={setA} />
@@ -225,7 +225,7 @@ export function ProjectileLab({ config }: { config: ProjectileLabConfig }) {
 
   return (
     <LabFrame title={config.title} caption={config.caption} onReset={reset}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#EAEAEA] bg-[#FFFFFF]">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#DFE3EB] bg-[#FFFFFF]">
         <defs>
           <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
             <path d="M 0 1 L 8 5 L 0 9 z" fill="#1D5D9B" />
@@ -236,16 +236,16 @@ export function ProjectileLab({ config }: { config: ProjectileLabConfig }) {
         </defs>
 
         {/* Ground & Axes */}
-        <line x1={padL} y1={mapY(0)} x2={W - padR} y2={mapY(0)} stroke="#111111" strokeWidth="1.2" />
-        <line x1={padL} y1={padT} x2={padL} y2={mapY(0)} stroke="#EAEAEA" strokeWidth="1" />
+        <line x1={padL} y1={mapY(0)} x2={W - padR} y2={mapY(0)} stroke="#0B0C0E" strokeWidth="1.2" />
+        <line x1={padL} y1={padT} x2={padL} y2={mapY(0)} stroke="#DFE3EB" strokeWidth="1" />
 
         {/* Trajectory */}
-        <path d={pathD} fill="none" stroke="#111111" strokeWidth="2" />
+        <path d={pathD} fill="none" stroke="#0B0C0E" strokeWidth="2" />
 
         {/* Peak marker */}
-        <line x1={pxPeak} y1={pyPeak} x2={pxPeak} y2={mapY(0)} stroke="#EAEAEA" strokeDasharray="3 3" />
-        <circle cx={pxPeak} cy={pyPeak} r="3" fill="#6E6D6A" />
-        <text x={pxPeak} y={pyPeak - 7} textAnchor="middle" fontSize="9.5" fill="#6E6D6A" fontFamily="monospace">
+        <line x1={pxPeak} y1={pyPeak} x2={pxPeak} y2={mapY(0)} stroke="#DFE3EB" strokeDasharray="3 3" />
+        <circle cx={pxPeak} cy={pyPeak} r="3" fill="#454952" />
+        <text x={pxPeak} y={pyPeak - 7} textAnchor="middle" fontSize="9.5" fill="#454952" fontFamily="monospace">
           H={maxHeight.toFixed(1)}m
         </text>
 
@@ -276,9 +276,9 @@ export function ProjectileLab({ config }: { config: ProjectileLabConfig }) {
             markerEnd="url(#arrow-coral)"
           />
         )}
-        <circle cx={cx} cy={cy} r="5" fill="#111111" />
+        <circle cx={cx} cy={cy} r="5" fill="#0B0C0E" />
 
-        <text x={padL} y={padT + 10} fontSize="9.5" fill="#6E6D6A" fontFamily="monospace">
+        <text x={padL} y={padT + 10} fontSize="9.5" fill="#454952" fontFamily="monospace">
           y_max={yMaxPlot}m
         </text>
       </svg>
@@ -290,7 +290,7 @@ export function ProjectileLab({ config }: { config: ProjectileLabConfig }) {
         <ReadoutChip label="vₓ / vᵧ(t)" value={`${vx.toFixed(1)} / ${vyCur.toFixed(1)}`} tone="coral" />
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3 pt-3 border-t border-[#EAEAEA]">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3 pt-3 border-t border-[#DFE3EB]">
         <SliderControl label="v₀" value={v0} min={8} max={35} step={1} unit="m/s" onChange={setV0} />
         <SliderControl label="Angle θ" value={theta} min={10} max={80} step={1} unit="°" onChange={setTheta} />
         <SliderControl label="Start y₀" value={y0} min={0} max={15} step={1} unit="m" onChange={setY0} />
@@ -348,22 +348,22 @@ export function FbdStaticsLab({ config }: { config: FbdStaticsLabConfig }) {
 
     return (
       <LabFrame title={config.title} caption={config.caption} onReset={reset}>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#EAEAEA] bg-[#FFFFFF]">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#DFE3EB] bg-[#FFFFFF]">
           <defs>
             <marker id="fbd-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M 0 1 L 8 5 L 0 9 z" fill="#111111" />
+              <path d="M 0 1 L 8 5 L 0 9 z" fill="#0B0C0E" />
             </marker>
             <marker id="fbd-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
               <path d="M 0 1 L 8 5 L 0 9 z" fill="#1D5D9B" />
             </marker>
           </defs>
           {/* Fulcrum */}
-          <polygon points={`${fulcrumX},${beamY + 4} ${fulcrumX - 18},${beamY + 34} ${fulcrumX + 18},${beamY + 34}`} fill="#F7F6F3" stroke="#111111" strokeWidth="1.5" />
+          <polygon points={`${fulcrumX},${beamY + 4} ${fulcrumX - 18},${beamY + 34} ${fulcrumX + 18},${beamY + 34}`} fill="#F7F6F3" stroke="#0B0C0E" strokeWidth="1.5" />
           {/* Lever beam */}
-          <line x1={leftX} y1={beamY} x2={rightX} y2={beamY} stroke="#111111" strokeWidth="5" strokeLinecap="round" />
+          <line x1={leftX} y1={beamY} x2={rightX} y2={beamY} stroke="#0B0C0E" strokeWidth="5" strokeLinecap="round" />
           {/* Load Force */}
-          <line x1={leftX} y1={beamY - 56} x2={leftX} y2={beamY - 6} stroke="#111111" strokeWidth="2.2" markerEnd="url(#fbd-arrow)" />
-          <text x={leftX} y={beamY - 64} textAnchor="middle" fontSize="10" fill="#111111" fontFamily="monospace">
+          <line x1={leftX} y1={beamY - 56} x2={leftX} y2={beamY - 6} stroke="#0B0C0E" strokeWidth="2.2" markerEnd="url(#fbd-arrow)" />
+          <text x={leftX} y={beamY - 64} textAnchor="middle" fontSize="10" fill="#0B0C0E" fontFamily="monospace">
             F_R={loadF.toFixed(0)}N
           </text>
           {/* Effort Force */}
@@ -372,10 +372,10 @@ export function FbdStaticsLab({ config }: { config: FbdStaticsLabConfig }) {
             F_E={effortF.toFixed(0)}N
           </text>
           {/* Arm labels */}
-          <text x={(leftX + fulcrumX) / 2} y={beamY + 18} textAnchor="middle" fontSize="10" fill="#6E6D6A" fontFamily="monospace">
+          <text x={(leftX + fulcrumX) / 2} y={beamY + 18} textAnchor="middle" fontSize="10" fill="#454952" fontFamily="monospace">
             d_R={resArm.toFixed(1)}m
           </text>
-          <text x={(rightX + fulcrumX) / 2} y={beamY + 18} textAnchor="middle" fontSize="10" fill="#6E6D6A" fontFamily="monospace">
+          <text x={(rightX + fulcrumX) / 2} y={beamY + 18} textAnchor="middle" fontSize="10" fill="#454952" fontFamily="monospace">
             d_E={effortArm.toFixed(1)}m
           </text>
         </svg>
@@ -387,7 +387,7 @@ export function FbdStaticsLab({ config }: { config: FbdStaticsLabConfig }) {
           <ReadoutChip label="Στ (Balanced)" value="0.0 N·m" tone="amber" />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3 pt-3 border-t border-[#EAEAEA]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3 pt-3 border-t border-[#DFE3EB]">
           <SliderControl label="Load Mass" value={mass} min={2} max={30} step={1} unit="kg" onChange={setMass} />
           <SliderControl label="Effort Arm d_E" value={effortArm} min={0.5} max={4} step={0.25} unit="m" onChange={setEffortArm} />
           <SliderControl label="Load Arm d_R" value={resArm} min={0.5} max={3} step={0.25} unit="m" onChange={setResArm} />
@@ -406,16 +406,16 @@ export function FbdStaticsLab({ config }: { config: FbdStaticsLabConfig }) {
 
     return (
       <LabFrame title={config.title} caption={config.caption} onReset={reset}>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#EAEAEA] bg-[#FFFFFF]">
-          <line x1={160} y1={24} x2={360} y2={24} stroke="#111111" strokeWidth="2.5" />
-          <circle cx={240} cy={52} r={18} fill="#FBFBFA" stroke="#111111" strokeWidth="1.8" />
-          <circle cx={240} cy={120} r={18} fill="#FBFBFA" stroke="#111111" strokeWidth="1.8" />
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#DFE3EB] bg-[#FFFFFF]">
+          <line x1={160} y1={24} x2={360} y2={24} stroke="#0B0C0E" strokeWidth="2.5" />
+          <circle cx={240} cy={52} r={18} fill="#F5F7FA" stroke="#0B0C0E" strokeWidth="1.8" />
+          <circle cx={240} cy={120} r={18} fill="#F5F7FA" stroke="#0B0C0E" strokeWidth="1.8" />
           {Array.from({ length: strands }, (_, i) => {
             const x = 224 + (i * 32) / Math.max(1, strands - 1)
             return <line key={i} x1={x} y1={52} x2={x} y2={120} stroke="#1D5D9B" strokeWidth="1.5" />
           })}
-          <rect x={218} y={144} width={44} height={32} rx={4} fill="#F7F6F3" stroke="#111111" strokeWidth="1.5" />
-          <text x={240} y={164} textAnchor="middle" fontSize="10" fill="#111111" fontFamily="monospace">
+          <rect x={218} y={144} width={44} height={32} rx={4} fill="#F7F6F3" stroke="#0B0C0E" strokeWidth="1.5" />
+          <text x={240} y={164} textAnchor="middle" fontSize="10" fill="#0B0C0E" fontFamily="monospace">
             {loadF.toFixed(0)}N
           </text>
           <line x1={310} y1={52} x2={310} y2={135} stroke="#9F2F2D" strokeWidth="2" />
@@ -431,7 +431,7 @@ export function FbdStaticsLab({ config }: { config: FbdStaticsLabConfig }) {
           <ReadoutChip label="Effort F_E" value={`${effortF.toFixed(1)} N`} tone="coral" />
         </div>
 
-        <div className="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-[#EAEAEA]">
+        <div className="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-[#DFE3EB]">
           <SliderControl label="Load Mass" value={mass} min={5} max={50} step={1} unit="kg" onChange={setMass} />
           <SliderControl label="Supporting Strands" value={strands} min={1} max={6} step={1} onChange={setStrands} />
           <SliderControl label="Sheave Friction μ" value={mu} min={0} max={0.5} step={0.05} onChange={setMu} />
@@ -463,10 +463,10 @@ export function FbdStaticsLab({ config }: { config: FbdStaticsLabConfig }) {
 
   return (
     <LabFrame title={config.title} caption={config.caption} onReset={reset}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#EAEAEA] bg-[#FFFFFF]">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg border border-[#DFE3EB] bg-[#FFFFFF]">
         <defs>
           <marker id="inc-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M 0 1 L 8 5 L 0 9 z" fill="#111111" />
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#0B0C0E" />
           </marker>
           <marker id="inc-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
             <path d="M 0 1 L 8 5 L 0 9 z" fill="#1D5D9B" />
@@ -477,14 +477,14 @@ export function FbdStaticsLab({ config }: { config: FbdStaticsLabConfig }) {
         </defs>
 
         {/* Ramp */}
-        <polygon points={`${baseX1},${baseY} ${baseX2},${baseY} ${baseX2},${topY}`} fill="#F7F6F3" stroke="#111111" strokeWidth="1.5" />
-        <text x={baseX1 + 36} y={baseY - 8} fontSize="10" fill="#6E6D6A" fontFamily="monospace">
+        <polygon points={`${baseX1},${baseY} ${baseX2},${baseY} ${baseX2},${topY}`} fill="#F7F6F3" stroke="#0B0C0E" strokeWidth="1.5" />
+        <text x={baseX1 + 36} y={baseY - 8} fontSize="10" fill="#454952" fontFamily="monospace">
           θ={theta}°
         </text>
 
         {/* Block */}
         <g transform={`translate(${midX}, ${midY}) rotate(${-theta})`}>
-          <rect x={-18} y={-24} width={36} height={24} rx={3} fill="#FFFFFF" stroke="#111111" strokeWidth="1.8" />
+          <rect x={-18} y={-24} width={36} height={24} rx={3} fill="#FFFFFF" stroke="#0B0C0E" strokeWidth="1.8" />
           {/* Normal force N */}
           <line x1={0} y1={-12} x2={0} y2={-62} stroke="#1D5D9B" strokeWidth="2" markerEnd="url(#inc-blue)" />
           <text x={6} y={-56} fontSize="9.5" fill="#1D5D9B" fontFamily="monospace">N={fn.toFixed(0)}N</text>
@@ -498,8 +498,8 @@ export function FbdStaticsLab({ config }: { config: FbdStaticsLabConfig }) {
         </g>
 
         {/* Gravity straight down */}
-        <line x1={midX} y1={midY - 12} x2={midX} y2={midY + 42} stroke="#111111" strokeWidth="2" markerEnd="url(#inc-arrow)" />
-        <text x={midX + 8} y={midY + 38} fontSize="9.5" fill="#111111" fontFamily="monospace">mg={fg.toFixed(0)}N</text>
+        <line x1={midX} y1={midY - 12} x2={midX} y2={midY + 42} stroke="#0B0C0E" strokeWidth="2" markerEnd="url(#inc-arrow)" />
+        <text x={midX + 8} y={midY + 38} fontSize="9.5" fill="#0B0C0E" fontFamily="monospace">mg={fg.toFixed(0)}N</text>
       </svg>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
@@ -509,7 +509,7 @@ export function FbdStaticsLab({ config }: { config: FbdStaticsLabConfig }) {
         <ReadoutChip label="Efficiency η" value={`${eff.toFixed(1)}%`} tone="amber" />
       </div>
 
-      <div className="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-[#EAEAEA]">
+      <div className="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-[#DFE3EB]">
         <SliderControl label="Mass m" value={mass} min={2} max={30} step={1} unit="kg" onChange={setMass} />
         <SliderControl label="Incline θ" value={theta} min={5} max={50} step={1} unit="°" onChange={setTheta} />
         <SliderControl label="Friction μ" value={mu} min={0} max={0.8} step={0.05} onChange={setMu} />

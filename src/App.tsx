@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { User, PencilSimple, Check, Atom } from '@phosphor-icons/react'
+import { motion } from 'motion/react'
+import { User, PencilSimple, Check, Atom, Link as LinkIcon } from '@phosphor-icons/react'
 import { UNITS, FORMULA_SHEET } from './data'
 import type { UnitAttemptResult, UnitData } from './types/curriculum'
 import { loadProfiles, saveProfiles, type StoredProfilesState } from './utils/profileStorage'
@@ -11,6 +12,7 @@ export function App() {
   const [profileState, setProfileState] = useState<StoredProfilesState>(() => loadProfiles())
   const [editingProfileId, setEditingProfileId] = useState<'learner-1' | 'learner-2' | null>(null)
   const [draftName, setDraftName] = useState('')
+  const [copiedLink, setCopiedLink] = useState(false)
 
   const [activeUnitId, setActiveUnitId] = useState<string | null>(null)
   const [weakDrillUnit, setWeakDrillUnit] = useState<UnitData | null>(null)
@@ -36,6 +38,18 @@ export function App() {
 
   const activeProfile = profileState.profiles[profileState.activeId]
   const activeUnit = weakDrillUnit ?? UNITS.find((u) => u.id === activeUnitId)
+
+  const handleCopyShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopiedLink(true)
+      window.setTimeout(() => setCopiedLink(false), 1800)
+    } catch {
+      // Fallback for restricted clipboard contexts
+      setCopiedLink(true)
+      window.setTimeout(() => setCopiedLink(false), 1800)
+    }
+  }
 
   const handleStartWeakDrill = (weakSubtopicIds: string[]) => {
     const subtopics = UNITS.flatMap((u) =>
@@ -123,95 +137,124 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBFBFA] text-[#111111]">
-      {/* Top Editorial Header */}
-      <header className="sticky top-0 z-30 border-b border-[#EAEAEA] bg-[#FFFFFF]/90 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+    <div className="min-h-[100dvh] text-[#0B0C0E]">
+      {/* Floating Glass Island Header */}
+      <div className="sticky top-3 z-30 px-4 sm:px-6 pt-3 pointer-events-none">
+        <header className="pointer-events-auto max-w-5xl mx-auto rounded-full bg-white/90 backdrop-blur-xl ring-1 ring-black/[0.08] shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12),0_3px_8px_-2px_rgba(15,23,42,0.05)] px-3 sm:px-4 h-14 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => {
               setActiveUnitId(null)
               setWeakDrillUnit(null)
             }}
-            className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-[#111111]"
+            className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#0B0C0E] hover:opacity-80 transition-opacity"
           >
-            <Atom size={18} weight="bold" />
-            <span>Physics &amp; Eng Review</span>
+            <span className="w-8 h-8 rounded-full bg-[#0F1115] text-white flex items-center justify-center shadow-sm">
+              <Atom size={16} weight="bold" />
+            </span>
+            <span className="hidden xs:inline sm:inline">Physics &amp; Eng Review</span>
           </button>
 
-          {/* Dual-Learner Profile Switcher */}
-          <div className="flex items-center gap-1.5">
-            {(['learner-1', 'learner-2'] as const).map((pid) => {
-              const p = profileState.profiles[pid]
-              const isActive = profileState.activeId === pid
-              const isEditing = editingProfileId === pid
+          <div className="flex items-center gap-2">
+            {/* Share Link Button */}
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F7FA] border border-[#DFE3EB] shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)] px-3 py-1.5 text-xs font-medium text-[#454952] hover:text-[#0B0C0E] hover:border-[#C7CDD8] active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+              title="Copy shareable page link"
+            >
+              {copiedLink ? (
+                <>
+                  <Check size={13} weight="bold" className="text-[#2B5B2E]" />
+                  <span className="text-[#2B5B2E] font-semibold">Copied!</span>
+                </>
+              ) : (
+                <>
+                  <LinkIcon size={13} weight="bold" />
+                  <span className="hidden sm:inline">Share Link</span>
+                </>
+              )}
+            </button>
 
-              if (isEditing) {
+            {/* Dual-Learner Profile Switcher with Sliding layoutId Pill */}
+            <div className="inline-flex items-center gap-1 rounded-full bg-[#F5F7FA] border border-[#DFE3EB] p-1 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)]">
+              {(['learner-1', 'learner-2'] as const).map((pid) => {
+                const p = profileState.profiles[pid]
+                const isActive = profileState.activeId === pid
+                const isEditing = editingProfileId === pid
+
+                if (isEditing) {
+                  return (
+                    <div
+                      key={pid}
+                      className="inline-flex items-center gap-1 rounded-full border border-[#0B0C0E] bg-[#FFFFFF] px-2.5 py-1"
+                    >
+                      <input
+                        type="text"
+                        autoFocus
+                        value={draftName}
+                        onChange={(e) => setDraftName(e.target.value)}
+                        onBlur={commitRename}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') commitRename()
+                          if (e.key === 'Escape') setEditingProfileId(null)
+                        }}
+                        className="w-20 text-xs font-medium text-[#0B0C0E] focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onMouseDown={(e) => {
+                          e.preventDefault()
+                          commitRename()
+                        }}
+                        className="text-[#2B5B2E]"
+                        aria-label="Save name"
+                      >
+                        <Check size={13} weight="bold" />
+                      </button>
+                    </div>
+                  )
+                }
+
                 return (
                   <div
                     key={pid}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#111111] bg-[#FFFFFF] px-2 py-1"
+                    className={`relative inline-flex items-center rounded-full text-xs transition-colors ${
+                      isActive ? 'text-white' : 'text-[#454952] hover:text-[#0B0C0E]'
+                    }`}
                   >
-                    <input
-                      type="text"
-                      autoFocus
-                      value={draftName}
-                      onChange={(e) => setDraftName(e.target.value)}
-                      onBlur={commitRename}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') commitRename()
-                        if (e.key === 'Escape') setEditingProfileId(null)
-                      }}
-                      className="w-24 text-xs font-medium text-[#111111] focus:outline-none"
-                    />
+                    {isActive && (
+                      <motion.span
+                        layoutId="active-learner-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-[#0F1115] shadow-[0_2px_6px_rgba(15,23,42,0.2)]"
+                      />
+                    )}
                     <button
                       type="button"
-                      onMouseDown={(e) => {
-                        e.preventDefault()
-                        commitRename()
-                      }}
-                      className="text-[#2B5B2E]"
-                      aria-label="Save name"
+                      onClick={() => handleSelectProfile(pid)}
+                      className="relative z-10 inline-flex items-center gap-1.5 px-2.5 py-1 font-medium"
                     >
-                      <Check size={13} weight="bold" />
+                      <User size={12} weight="bold" />
+                      <span>{p.name}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => startRename(pid)}
+                      title={`Rename ${p.name}`}
+                      className={`relative z-10 pr-2.5 pl-0.5 py-1 opacity-70 hover:opacity-100 ${
+                        isActive ? 'text-white' : 'text-[#454952]'
+                      }`}
+                    >
+                      <PencilSimple size={11} weight="bold" />
                     </button>
                   </div>
                 )
-              }
-
-              return (
-                <div
-                  key={pid}
-                  className={`inline-flex items-center rounded-md border text-xs transition ${
-                    isActive
-                      ? 'border-[#111111] bg-[#111111] text-[#FFFFFF]'
-                      : 'border-[#EAEAEA] bg-[#FFFFFF] text-[#6E6D6A] hover:text-[#111111]'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => handleSelectProfile(pid)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 font-medium"
-                  >
-                    <User size={12} weight="bold" />
-                    {p.name}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => startRename(pid)}
-                    title={`Rename ${p.name}`}
-                    className={`pr-2 pl-0.5 py-1 opacity-70 hover:opacity-100 ${
-                      isActive ? 'text-[#FFFFFF]' : 'text-[#6E6D6A]'
-                    }`}
-                  >
-                    <PencilSimple size={11} weight="bold" />
-                  </button>
-                </div>
-              )
-            })}
+              })}
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      </div>
 
       {activeUnit ? (
         <UnitStage

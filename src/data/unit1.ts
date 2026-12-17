@@ -98,6 +98,15 @@ export const unit1: UnitData = {
       title: '3D Displacement vs. Path Distance & Speed',
       intuition:
         'Distance adds every leg of a trip as a positive scalar; displacement connects only start to finish in 1D, 2D, or 3D. Speed is always the non-negative magnitude of velocity.',
+      keyPoints: [
+        String.raw`Path distance $d$ accumulates every meter traveled (never decreases), while displacement $\Delta \vec{r} = \vec{r}_f - \vec{r}_i$ depends only on start and finish coordinates.`,
+        String.raw`In 3D, orthogonal components add via the Pythagorean theorem: $|\Delta \vec{r}| = \sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2}$, regardless of intermediate waypoints.`,
+        String.raw`Speed is the scalar magnitude $|v|$, so a velocity of $-2v$ is faster than $+v$—the negative sign indicates direction, not slowness.`,
+      ],
+      whenToUse:
+        'Use this whenever a problem gives multi-leg routes, 3D coordinates, or asks you to rank speeds and average velocities.',
+      examTrap:
+        String.raw`Don't add intermediate waypoints into displacement or treat $-2v$ as slower than $+v$—displacement ignores the path taken, and speed ignores the minus sign.`,
       featuredEquation: String.raw`$$|\Delta \vec{r}| = \sqrt{\Delta x^2 + \Delta y^2 + \Delta z^2}$$`,
       symbols: [
         {
@@ -129,6 +138,15 @@ export const unit1: UnitData = {
       title: 'Secant vs. Tangent Slope on x(t)',
       intuition:
         'A secant line between two points on x(t) gives average velocity; the tangent line at one instant gives instantaneous velocity. Flat segments mean v = 0 (at rest).',
+      keyPoints: [
+        String.raw`Average velocity $v_{\text{avg}} = \Delta x / \Delta t$ is the secant slope connecting two points on $x(t)$, whereas instantaneous velocity $v_{\text{inst}}$ is the tangent slope at a single instant.`,
+        String.raw`An object speeds up when $v$ and $a$ share the same sign (slope getting steeper away from flat) and slows down when $v$ and $a$ have opposite signs (slope flattening toward horizontal).`,
+        String.raw`A horizontal tangent on $x(t)$ marks a moment of rest ($v = 0$), which often signals a turnaround point if the slope changes sign across it.`,
+      ],
+      whenToUse:
+        String.raw`Use this when given a position-time graph $x(t)$ and asked for velocity, direction of motion, or whether an object is speeding up or slowing down.`,
+      examTrap:
+        String.raw`Don't confuse negative acceleration with slowing down—an object moving in the negative direction ($v < 0$) with $a < 0$ is actually speeding up.`,
       featuredEquation: String.raw`$$v_{\text{avg}} = \frac{x_2 - x_1}{t_2 - t_1}, \quad v_{\text{inst}} = \left.\frac{dx}{dt}\right|_{t_0}$$`,
       symbols: [
         {
@@ -160,6 +178,15 @@ export const unit1: UnitData = {
       title: 'Area Under v(t) & a(t) Curves',
       intuition:
         'Area between v(t) and the time axis equals displacement (signed); area below the axis is negative. Similarly, area under a(t) equals change in velocity.',
+      keyPoints: [
+        String.raw`The signed area between $v(t)$ and the time axis gives net displacement $\Delta x$; area above the axis is positive displacement, and area below is negative.`,
+        String.raw`To find total path distance from a $v(t)$ graph, take the absolute value of every area region and add them together.`,
+        String.raw`The area under an $a(t)$ graph equals the change in velocity $\Delta v$, not the velocity itself—always add $v_0$ to find $v_f$.`,
+      ],
+      whenToUse:
+        String.raw`Use this when given a $v(t)$ or $a(t)$ graph and asked for displacement, total distance traveled, turnaround time, or final velocity.`,
+      examTrap:
+        String.raw`Don't forget to add $v_0$ when integrating $a(t)$—area under $a(t)$ gives $\Delta v$, not $v_f$, and crossing the $t$-axis reverses direction on $v(t)$, not on $a(t)$.`,
       featuredEquation: String.raw`$$\Delta x = \text{Area}_{v\text{-}t}, \quad \Delta v = \text{Area}_{a\text{-}t}$$`,
       symbols: [
         {
@@ -196,6 +223,15 @@ export const unit1: UnitData = {
       title: 'Kinematic Big-4 & Free Fall Symmetry',
       intuition:
         'Pick the equation that omits the unknown you neither have nor want. In free fall, acceleration is always -9.8 m/s^2 downward—even at the top where v = 0.',
+      keyPoints: [
+        String.raw`Every constant-acceleration problem involves 5 variables ($x_0, v_0, v, a, t$); list your 3 knowns and 1 target, then pick the Big-4 equation missing the unused variable.`,
+        String.raw`In vertical free fall, gravity acts continuously downward ($a = -g = -9.8\text{ m/s}^2$) throughout the entire flight—including at the peak where $v_y = 0$.`,
+        String.raw`Drop time scales with $\sqrt{h}$ since $h = \frac{1}{2}gt^2$, while impact speed scales with $\sqrt{h}$ since $v^2 = 2gh$ (doubling height gives $\sqrt{2}$ times the speed).`,
+      ],
+      whenToUse:
+        'Use this when acceleration is constant (horizontal braking, ramps, or vertical free fall) and you need to link velocity, time, and displacement.',
+      examTrap:
+        String.raw`Never set $a = 0$ at the top of a throw—only velocity is instantaneously zero at the apex, while acceleration remains $-9.8\text{ m/s}^2$ downward.`,
       featuredEquation: String.raw`$$v^2 = v_0^2 + 2a\Delta y$$`,
       symbols: [
         {
@@ -227,6 +263,15 @@ export const unit1: UnitData = {
       title: 'Two-Stage Vertical Launch (Model Rocket)',
       intuition:
         'Split powered ascent and coasting into two constant-acceleration intervals: the final velocity of Stage 1 (a*t) becomes the initial velocity of Stage 2 (under -g).',
+      keyPoints: [
+        String.raw`Use separate kinematic intervals whenever acceleration changes abruptly—one for powered ascent ($+a$) and a second for coasting ($-g$).`,
+        String.raw`At engine burnout, the rocket does not stop; its Stage-1 final velocity $v_{\text{burn}} = at$ becomes the Stage-2 initial velocity $v_{0,2}$ as it coasts upward.`,
+        String.raw`Total maximum height is the sum of both stages: $h_{\max} = h_{\text{burn}} + h_{\text{coast}} = \frac{1}{2}at^2 + \frac{(at)^2}{2g}$.`,
+      ],
+      whenToUse:
+        'Use this whenever a rocket, elevator, or cart undergoes two distinct acceleration phases (e.g., thrust followed by free fall or coasting).',
+      examTrap:
+        String.raw`Don't treat the burnout height as the peak or plug a single acceleration into one equation across both stages—always hand off $v_{\text{burn}}$ from Stage 1 to Stage 2.`,
       featuredEquation: String.raw`$$h_{\max} = \frac{1}{2}at^2 + \frac{(at)^2}{2g}$$`,
       symbols: [
         {
@@ -263,6 +308,15 @@ export const unit1: UnitData = {
       title: 'Graph Linearization & 6 Physics Models',
       intuition:
         'To verify a quadratic law like Delta x = (1/2)a t^2 experimentally, plot Delta x on the y-axis against t^2 on the x-axis. The best-fit slope equals (1/2)a.',
+      keyPoints: [
+        String.raw`Match your physics equation to $y = mx + b$: whatever multiplies the plotted independent variable becomes the slope $m$, and any additive offset is the intercept $b$.`,
+        String.raw`For a quadratic law like $\Delta x = \frac{1}{2}at^2$, plotting $\Delta x$ vs. $t^2$ turns a parabola into a straight line whose slope equals $\frac{1}{2}a$ (so $a = 2m$).`,
+        String.raw`Linearizing curved data lets a single straight-line fit extract physical constants and reveal systematic errors via a non-zero $y$-intercept.`,
+      ],
+      whenToUse:
+        'Use this on experimental lab questions asking which axes to plot to produce a straight line or how to extract a constant from a best-fit slope.',
+      examTrap:
+        String.raw`Don't forget the leading factor when reading the slope—for $\Delta x$ vs. $t^2$, the slope is $\frac{1}{2}a$, not $a$, so you must multiply the slope by $2$.`,
       featuredEquation: String.raw`$$\Delta x = \left(\frac{1}{2}a\right) t^2 \implies m = \frac{1}{2}a$$`,
       symbols: [
         {
@@ -298,6 +352,15 @@ export const unit1: UnitData = {
       title: 'Engineering Notebook, Isometric 3D & Gravity Car',
       intuition:
         'Engineering documentation pairs 30-degree isometric projections (showing 3 faces with dashed hidden lines) with video-derived x(t), v(t), a(t) tables to compare design performance.',
+      keyPoints: [
+        String.raw`Isometric sketches use axes $30^\circ$ above horizontal so all three perpendicular dimensions foreshorten equally, preserving true relative edge lengths.`,
+        'Dashed hidden lines reveal interior edges blocked from view, while orthographic projections (top, front, right) align views to specify exact part geometry.',
+        String.raw`A rolling wheel advances one circumference ($\pi d$) per revolution, linking angular turns $N_{\text{rev}}$ directly to linear travel $\Delta x_{\text{car}} = N_{\text{rev}}(\pi d)$.`,
+      ],
+      whenToUse:
+        'Use this when interpreting 3D puzzle-cube isometric drawings, hidden lines, or wheel-revolution travel in gravity-car engineering problems.',
+      examTrap:
+        String.raw`Don't confuse radius $r$ with diameter $d$ in wheel circumference ($\pi d = 2\pi r$), and remember isometric drawings use parallel $30^\circ$ axes rather than vanishing-point perspective.`,
       featuredEquation: String.raw`$$\Delta x_{\text{car}} = N_{\text{rev}} (\pi d)$$`,
       symbols: [
         {

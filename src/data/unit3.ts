@@ -83,6 +83,15 @@ export const unit3: UnitData = {
       subtopicId: 'u3-st1',
       title: 'System Method vs. Internal Forces (Pulley & Block Trains)',
       intuition: String.raw`Treat connected blocks as one system to find acceleration: internal tensions and contact forces cancel. Pulling with a constant force $F_0$ accelerates faster than hanging a weight $Mg = F_0$ because the hanging mass adds inertia $M$.`,
+      keyPoints: [
+        String.raw`Solve multi-body problems in two steps: first apply $a_{\text{sys}} = \sum F_{\text{ext}} / M_{\text{total}}$ to the whole system (where internal tensions cancel), then isolate a single block to find tension or normal force.`,
+        String.raw`By Newton's 3rd Law, internal contact or cable forces between two blocks always have equal magnitude and opposite direction—regardless of which block is heavier.`,
+        String.raw`Replacing a pulling force $F_0$ with a hanging weight $Mg = F_0$ decreases system acceleration because the hanging block adds mass $M$ to the denominator $M_{\text{total}}$.`,
+      ],
+      whenToUse:
+        'Use this whenever two or more blocks are connected by ropes, pulleys, or push against each other on a track.',
+      examTrap:
+        String.raw`Don't assume the tension in a rope pulling a hanging block equals $Mg$—when the system accelerates downward, $T = M(g - a) < Mg$.`,
       featuredEquation: String.raw`$$a_{\text{sys}} = \frac{F_{\text{ext,net}}}{m_1 + m_2 + m_3}$$`,
       symbols: [
         {
@@ -118,6 +127,15 @@ export const unit3: UnitData = {
       title: 'Center of Mass & String vs. Spring Carts',
       intuition:
         'With zero net external force, the system center of mass stays fixed or moves at constant velocity. Replacing a taut string with an unstretched spring delays force transfer until the spring stretches.',
+      keyPoints: [
+        String.raw`The center of mass $x_{\text{com}} = \frac{\sum m_i x_i}{\sum m_i}$ shifts closer to the heavier mass and obeys $\sum \vec{F}_{\text{ext}} = M_{\text{total}}\vec{a}_{\text{com}}$—internal forces cannot accelerate the COM.`,
+        'If two skaters or carts push off each other from rest with no external friction, their center of mass stays completely stationary.',
+        String.raw`An unstretched spring exerts zero force ($F_s = kx = 0$) at the instant of release, so a hanging mass initially falls with $a \approx g$ before tension builds.`,
+      ],
+      whenToUse:
+        'Use this when asked for the balance point of a system, motion of two objects pushing apart, or how a spring changes initial acceleration compared to a string.',
+      examTrap:
+        'Don\'t treat an unstretched spring like a rigid taut string at $t = 0$—a string transmits tension instantaneously, whereas a spring must stretch first.',
       featuredEquation: String.raw`$$x_{\text{com}} = \frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}$$`,
       symbols: [
         {
@@ -149,6 +167,15 @@ export const unit3: UnitData = {
       subtopicId: 'u3-st2',
       title: 'Inclined Plane Components & Friction',
       intuition: String.raw`Rotate axes to align with the ramp: gravity splits into $mg\sin\theta$ downslope and $mg\cos\theta$ into the ramp. Decreasing $\theta$ reduces downslope acceleration $g\sin\theta$ and increases slide time.`,
+      keyPoints: [
+        String.raw`Always tilt axes along and perpendicular to the incline: $F_{g,\parallel} = mg\sin\theta$ pulls down the ramp, while $F_{g,\perp} = mg\cos\theta$ presses into it.`,
+        String.raw`When there are no extra vertical pushes, normal force equals $F_N = mg\cos\theta$ (less than $mg$), so kinetic friction is $f_k = \mu_k mg\cos\theta$.`,
+        String.raw`Static friction is an inequality ($f_s \le \mu_s F_N$) that matches the applied parallel load up to its breakaway maximum; once sliding starts, kinetic friction $f_k$ opposes motion.`,
+      ],
+      whenToUse:
+        'Use this whenever an object sits, slides, or is pulled up or down a tilted ramp at angle $\theta$.',
+      examTrap:
+        String.raw`Never set $F_N = mg$ on an incline or swap $\sin\theta$ and $\cos\theta$—check the $\theta \to 0^\circ$ limit where $F_N \to mg\cos 0^\circ = mg$ and $F_{g,\parallel} \to 0$.`,
       featuredEquation: String.raw`$$F_{g,\parallel} = mg\sin\theta, \quad F_N = mg\cos\theta, \quad f_k = \mu_k F_N$$`,
       symbols: [
         {
@@ -178,6 +205,15 @@ export const unit3: UnitData = {
       subtopicId: 'u3-st2',
       title: 'Stopping Distance & Rough-Surface Braking',
       intuition: String.raw`On a level rough surface, kinetic friction $\mu_k mg$ causes deceleration $a = -\mu_k g$, independent of mass. Stopping distance grows with $v_0^2$, while stopping time is $v_0 / (\mu_k g)$.`,
+      keyPoints: [
+        String.raw`On flat ground with only kinetic friction acting, $a = -f_k/m = -\mu_k g$, meaning mass cancels completely out of both deceleration and stopping distance.`,
+        String.raw`Because $d_{\text{stop}} = \frac{v_0^2}{2\mu_k g}$, doubling initial speed quadruples stopping distance ($4\times$), whereas stopping time $t_{\text{stop}} = \frac{v_0}{\mu_k g}$ only doubles ($2\times$).`,
+        String.raw`You can measure $\mu_k$ directly from a skid test by finding acceleration from $v_0$ and $d_{\text{stop}}$ and dividing by $g$.`,
+      ],
+      whenToUse:
+        'Use this when a car, sled, or box skids to a stop on a flat rough surface and you need stopping distance, stopping time, or $\mu_k$.',
+      examTrap:
+        'Don\'t think a heavier box stops in a shorter or longer distance on flat ground—more mass gives more friction force, but also proportionally more inertia, so $m$ cancels.',
       featuredEquation: String.raw`$$d_{\text{stop}} = \frac{v_0^2}{2\mu_k g}, \quad t_{\text{stop}} = \frac{v_0}{\mu_k g}$$`,
       symbols: [
         {
@@ -208,6 +244,15 @@ export const unit3: UnitData = {
       subtopicId: 'u3-st3',
       title: 'Apparent Weight in Elevators',
       intuition: String.raw`Your apparent weight is the normal force $F_N$ from the floor. Accelerating upward adds $ma_y$ to $mg$; accelerating downward subtracts from $mg$.`,
+      keyPoints: [
+        String.raw`A bathroom scale measures the upward normal force $F_N$ (not gravity $mg$), so Newton's 2nd Law gives $F_N = m(g + a_y)$ when $+y$ is upward.`,
+        String.raw`Apparent weight exceeds $mg$ ($F_N > mg$) whenever acceleration points upward—which happens both when speeding up going up AND when slowing down going down.`,
+        String.raw`At constant velocity ($a_y = 0$), $F_N = mg$; in free fall ($a_y = -g$), the floor drops out and $F_N = 0$ (weightlessness).`,
+      ],
+      whenToUse:
+        'Use this for elevator, crane, or rocket scale-reading problems where a person or payload accelerates vertically.',
+      examTrap:
+        'Don\'t tie $F_N > mg$ to moving upward—direction of velocity does not set $F_N$; an elevator moving downward and braking to a stop accelerates upward, so $F_N > mg$.',
       featuredEquation: String.raw`$$F_N = m(g + a_y)$$`,
       symbols: [
         {
@@ -237,6 +282,15 @@ export const unit3: UnitData = {
       title: 'Bridges, Internal Stresses & Torque Equilibrium',
       intuition:
         'Beam, arch, truss, and suspension bridges distribute tension, compression, shear, bending, and torsion. For a balanced beam or meterstick, clockwise and counterclockwise torques must cancel.',
+      keyPoints: [
+        String.raw`Static equilibrium requires two simultaneous conditions: translational balance ($\sum \vec{F} = 0$) and rotational balance ($\sum \tau = 0$ about any chosen pivot).`,
+        String.raw`Torque $\tau = r F_\perp = r F \sin\phi$ depends on both the lever arm $r$ from the pivot and the perpendicular force component—forces passing through the pivot create zero torque.`,
+        String.raw`Truss bridges convert bending into axial tension and compression across triangular members; structural efficiency is $\text{Load Supported} / \text{Bridge Weight}$.`,
+      ],
+      whenToUse:
+        'Use this for balanced beams, metersticks, seesaws, cranes, or bridge-member stress and efficiency questions.',
+      examTrap:
+        'Don\'t forget the direction of rotation (CCW vs. CW)—an upward force on the left side of a pivot creates a clockwise torque, just like a downward force on the right side.',
       featuredEquation: String.raw`$$\sum \tau = r_1 F_{1\perp} - r_2 F_{2\perp} = 0$$`,
       symbols: [
         {

@@ -116,6 +116,9 @@ export interface MicroReviewCard {
   subtopicId: string
   title: string
   intuition: string
+  keyPoints?: string[]
+  whenToUse?: string
+  examTrap?: string
   featuredEquation: string
   symbols: SymbolDefinition[]
   lab: InteractiveLabConfig
