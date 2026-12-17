@@ -88,7 +88,7 @@ export function MathText({ text, className = '', block = false }: MathTextProps)
         return (
           <span
             key={idx}
-            className="block my-2 overflow-x-auto py-1"
+            className="block my-2 max-w-full overflow-x-auto py-1"
             dangerouslySetInnerHTML={{ __html: html }}
           />
         )

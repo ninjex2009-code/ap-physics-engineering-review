@@ -136,6 +136,7 @@ export interface MultipleChoiceQuestion {
   subtopicId: string
   type: 'multiple-choice'
   prompt: string
+  lab?: InteractiveLabConfig
   choices: [string, string, string, string]
   correctIndex: 0 | 1 | 2 | 3
   distractorDiagnostics: Record<number, string>
@@ -148,6 +149,7 @@ export interface NumericalQuestion {
   subtopicId: string
   type: 'numerical'
   prompt: string
+  lab?: InteractiveLabConfig
   correctValue: number
   unit: string
   tolerancePercent?: number

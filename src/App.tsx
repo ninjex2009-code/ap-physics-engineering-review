@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { User, PencilSimple, Check, Atom } from '@phosphor-icons/react'
 import { UNITS, FORMULA_SHEET } from './data'
-import type { UnitAttemptResult } from './types/curriculum'
+import type { UnitAttemptResult, UnitData } from './types/curriculum'
 import { loadProfiles, saveProfiles, type StoredProfilesState } from './utils/profileStorage'
 import { HomeHub } from './components/HomeHub'
 import { UnitStage } from './components/UnitStage'
@@ -13,6 +13,7 @@ export function App() {
   const [draftName, setDraftName] = useState('')
 
   const [activeUnitId, setActiveUnitId] = useState<string | null>(null)
+  const [weakDrillUnit, setWeakDrillUnit] = useState<UnitData | null>(null)
   const [stageMode, setStageMode] = useState<'review' | 'test'>('review')
   const [formulaOpen, setFormulaOpen] = useState(false)
 
@@ -34,7 +35,36 @@ export function App() {
   }, [activeUnitId])
 
   const activeProfile = profileState.profiles[profileState.activeId]
-  const activeUnit = UNITS.find((u) => u.id === activeUnitId)
+  const activeUnit = weakDrillUnit ?? UNITS.find((u) => u.id === activeUnitId)
+
+  const handleStartWeakDrill = (weakSubtopicIds: string[]) => {
+    const subtopics = UNITS.flatMap((u) =>
+      u.subtopics.filter((st) => weakSubtopicIds.includes(st.id))
+    )
+    const reviewCards = UNITS.flatMap((u) =>
+      u.reviewCards.filter((c) => weakSubtopicIds.includes(c.subtopicId))
+    )
+    const questions = UNITS.flatMap((u) =>
+      u.questions.filter((q) => weakSubtopicIds.includes(q.subtopicId))
+    )
+    const redemptionQuestions = UNITS.flatMap((u) =>
+      u.redemptionQuestions.filter((rq) => weakSubtopicIds.includes(rq.subtopicId))
+    )
+    if (questions.length === 0) return
+    setWeakDrillUnit({
+      id: 'weak-drill',
+      number: 0,
+      title: 'Cross-Unit Weak-Topic Drill',
+      subtitle: 'Targeted practice on subtopics missed across units',
+      estimatedMinutes: Math.max(5, Math.round(questions.length * 1.5)),
+      canvasSources: [],
+      subtopics,
+      reviewCards,
+      questions,
+      redemptionQuestions,
+    })
+    setStageMode('test')
+  }
 
   const handleSelectProfile = (id: 'learner-1' | 'learner-2') => {
     setProfileState((prev) => ({ ...prev, activeId: id }))
@@ -64,6 +94,7 @@ export function App() {
   }
 
   const handleUnitComplete = (result: UnitAttemptResult) => {
+    if (result.unitId === 'weak-drill') return
     setProfileState((prev) => {
       const currentProf = prev.profiles[prev.activeId]
       const prevProg = currentProf.unitProgress[result.unitId]
@@ -98,7 +129,10 @@ export function App() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <button
             type="button"
-            onClick={() => setActiveUnitId(null)}
+            onClick={() => {
+              setActiveUnitId(null)
+              setWeakDrillUnit(null)
+            }}
             className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-[#111111]"
           >
             <Atom size={18} weight="bold" />
@@ -184,17 +218,23 @@ export function App() {
           key={`${activeProfile.id}-${activeUnit.id}-${stageMode}`}
           unit={activeUnit}
           initialSegment={stageMode}
-          onExit={() => setActiveUnitId(null)}
+          onExit={() => {
+            setActiveUnitId(null)
+            setWeakDrillUnit(null)
+          }}
           onComplete={handleUnitComplete}
         />
       ) : (
         <HomeHub
           units={UNITS}
           profile={activeProfile}
+          allProfiles={profileState.profiles}
           onStartUnit={(id, mode = 'review') => {
+            setWeakDrillUnit(null)
             setStageMode(mode)
             setActiveUnitId(id)
           }}
+          onStartWeakDrill={handleStartWeakDrill}
           onOpenFormulas={() => setFormulaOpen(true)}
         />
       )}

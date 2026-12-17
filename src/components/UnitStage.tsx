@@ -32,6 +32,12 @@ interface UnitStageProps {
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const
 
+const CARD_VARIANTS = {
+  enter: (dir: number) => ({ opacity: 0, x: dir * 24 }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: dir * -24 }),
+}
+
 function evaluateNumerical(input: number, target: number, tolerancePct = 2): boolean {
   if (!Number.isFinite(input)) return false
   if (target === 0) return Math.abs(input) <= 0.01
@@ -73,6 +79,7 @@ export function UnitStage({
   const [numericStr, setNumericStr] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [showSolution, setShowSolution] = useState(false)
+  const [showAllChoices, setShowAllChoices] = useState(false)
 
   const [coreAttempts, setCoreAttempts] = useState<QuestionAttempt[]>([])
   const [redemptionQueue, setRedemptionQueue] = useState<PracticeQuestion[]>([])
@@ -93,6 +100,7 @@ export function UnitStage({
     setNumericStr('')
     setSubmitted(false)
     setShowSolution(false)
+    setShowAllChoices(false)
   }, [])
 
   // Build redemption question for a missed subtopic (avoiding duplicates if possible)
@@ -403,9 +411,10 @@ export function UnitStage({
         <motion.div
           key={`${segment}-${reviewIdx}-${qIdx}-${redemptionIdx}`}
           custom={direction}
-          initial={{ opacity: 0, x: direction * 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: direction * -20 }}
+          variants={CARD_VARIANTS}
+          initial="enter"
+          animate="center"
+          exit="exit"
           transition={{ type: 'spring', stiffness: 360, damping: 32 }}
         >
           {/* ============================================================== */}
@@ -427,7 +436,7 @@ export function UnitStage({
 
               {/* Featured Equation + Clickable Symbol Definitions */}
               <div className="rounded-xl border border-[#EAEAEA] bg-[#FBFBFA] p-4 sm:p-5">
-                <div className="text-center text-base sm:text-lg text-[#111111]">
+                <div className="text-center text-base sm:text-lg text-[#111111] max-w-full overflow-x-auto">
                   <MathText text={currentReview.featuredEquation} block />
                 </div>
 
@@ -552,6 +561,8 @@ export function UnitStage({
               <div className="text-base font-medium text-[#111111] leading-relaxed">
                 <MathText text={currentQuestion.prompt} block />
               </div>
+
+              {currentQuestion.lab && <InteractiveLab config={currentQuestion.lab} />}
 
               {/* Multiple Choice Input */}
               {currentQuestion.type === 'multiple-choice' ? (
@@ -696,13 +707,63 @@ export function UnitStage({
                         {currentQuestion.solutionSteps.map((step, i) => (
                           <li key={i} className="text-xs sm:text-sm flex gap-2.5">
                             <span className="font-mono text-[#6E6D6A] shrink-0">{i + 1}.</span>
-                            <div>
+                            <div className="min-w-0 flex-1">
                               <span className="font-semibold text-[#111111]">{step.label}: </span>
                               <MathText text={step.math} />
                             </div>
                           </li>
                         ))}
                       </ol>
+                    </div>
+                  )}
+
+                  {/* Expandable Choice-by-Choice Breakdown (MC) */}
+                  {currentQuestion.type === 'multiple-choice' && (
+                    <div className="rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => setShowAllChoices((v) => !v)}
+                        className="w-full px-4 py-2.5 flex items-center justify-between text-xs font-medium text-[#6E6D6A] hover:text-[#111111] hover:bg-[#FBFBFA] transition"
+                      >
+                        <span>Choice-by-Choice Breakdown (All 4 Options)</span>
+                        {showAllChoices ? <CaretUp size={13} /> : <CaretDown size={13} />}
+                      </button>
+                      {showAllChoices && (
+                        <div className="px-4 pb-3 pt-1 space-y-2 border-t border-[#EAEAEA]">
+                          {currentQuestion.choices.map((ch, idx) => {
+                            const isRight = idx === currentQuestion.correctIndex
+                            return (
+                              <div
+                                key={idx}
+                                className={`rounded-lg border px-3 py-2 text-xs ${
+                                  isRight
+                                    ? 'border-[#D6E5D4] bg-[#EDF3EC]'
+                                    : 'border-[#EAEAEA] bg-[#FBFBFA]'
+                                }`}
+                              >
+                                <div className="flex items-center gap-2 font-medium text-[#111111]">
+                                  <kbd>{LETTERS[idx]}</kbd>
+                                  <MathText text={ch} />
+                                </div>
+                                <div className="mt-1 text-[#6E6D6A]">
+                                  {isRight ? (
+                                    <span className="text-[#2B5B2E] font-medium">
+                                      Correct answer — matches the derivation above.
+                                    </span>
+                                  ) : (
+                                    <MathText
+                                      text={
+                                        currentQuestion.distractorDiagnostics[idx] ??
+                                        'Incorrect option.'
+                                      }
+                                    />
+                                  )}
+                                </div>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      )}
                     </div>
                   )}
 
