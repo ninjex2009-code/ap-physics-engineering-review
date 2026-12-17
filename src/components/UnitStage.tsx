@@ -424,7 +424,9 @@ export function UnitStage({
             <div className="rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] p-6 sm:p-8 space-y-6">
               <div>
                 <span className="inline-block rounded-full bg-[#EBF4FF] text-[#1D5D9B] px-2.5 py-0.5 text-[11px] font-mono uppercase tracking-[0.06em]">
-                  {unit.subtopics.find((s) => s.id === currentReview.subtopicId)?.title ?? 'Concept'}
+                  <MathText
+                    text={unit.subtopics.find((s) => s.id === currentReview.subtopicId)?.title ?? 'Concept'}
+                  />
                 </span>
                 <h2 className="text-xl font-semibold text-[#111111] mt-2">
                   {currentReview.title}
@@ -549,7 +551,9 @@ export function UnitStage({
                   }`}
                 >
                   {segment === 'redemption' ? 'Redemption · 75% Recovery' : 'Core Practice'} ·{' '}
-                  {unit.subtopics.find((s) => s.id === currentQuestion.subtopicId)?.title}
+                  <MathText
+                    text={unit.subtopics.find((s) => s.id === currentQuestion.subtopicId)?.title ?? ''}
+                  />
                 </span>
                 {currentQuestion.canvasRef && (
                   <span className="text-[11px] font-mono text-[#6E6D6A]">
@@ -879,7 +883,9 @@ function ResultsView({
           {subtopicStats.map(({ subtopic, accPct, total }) => (
             <div key={subtopic.id} className="space-y-1">
               <div className="flex justify-between text-xs">
-                <span className="font-medium text-[#111111]">{subtopic.title}</span>
+                <span className="font-medium text-[#111111]">
+                  <MathText text={subtopic.title} />
+                </span>
                 <span className="font-mono tabular-nums text-[#6E6D6A]">
                   {total > 0 ? `${accPct}%` : 'Not tested'}
                 </span>
@@ -941,7 +947,9 @@ function ResultsView({
                     >
                       {missedRedemption ? 'High Priority' : 'Needs Review'}
                     </span>
-                    <span className="text-sm font-semibold text-[#111111]">{subtopic.title}</span>
+                    <span className="text-sm font-semibold text-[#111111]">
+                      <MathText text={subtopic.title} />
+                    </span>
                   </div>
                   <button
                     type="button"

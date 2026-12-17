@@ -33,6 +33,9 @@ export function FormulaSheetModal({ open, onClose, formulas, units }: FormulaShe
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Reference Formula Sheet"
         className="w-full max-w-3xl max-h-[85vh] flex flex-col rounded-xl border border-[#EAEAEA] bg-[#FFFFFF]"
         onClick={(e) => e.stopPropagation()}
       >

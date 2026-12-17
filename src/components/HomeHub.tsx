@@ -8,6 +8,7 @@ import {
   Target,
 } from '@phosphor-icons/react'
 import type { LearnerProfile, UnitData } from '../types/curriculum'
+import { MathText } from './MathText'
 
 interface HomeHubProps {
   units: UnitData[]
@@ -206,8 +207,12 @@ export function HomeHub({
                     </div>
                   </div>
 
-                  <h2 className="text-lg font-semibold text-[#111111] mt-3">{unit.title}</h2>
-                  <p className="text-xs text-[#6E6D6A] mt-1">{unit.subtitle}</p>
+                  <h2 className="text-lg font-semibold text-[#111111] mt-3">
+                    <MathText text={unit.title} />
+                  </h2>
+                  <p className="text-xs text-[#6E6D6A] mt-1">
+                    <MathText text={unit.subtitle} />
+                  </p>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {unit.subtopics.map((st) => {
@@ -222,7 +227,7 @@ export function HomeHub({
                           }`}
                         >
                           {isWeak && <WarningCircle size={11} weight="bold" />}
-                          {st.title}
+                          <MathText text={st.title} />
                         </span>
                       )
                     })}

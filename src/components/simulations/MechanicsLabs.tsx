@@ -30,7 +30,7 @@ export function KinematicsLab({ config }: { config: KinematicsLabConfig }) {
 
   const W = 520
   const H = 260
-  const padL = 44
+  const padL = 60
   const padR = 16
   const plotW = W - padL - padR
   const rows = [
