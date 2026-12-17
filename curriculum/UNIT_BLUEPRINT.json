@@ -1,0 +1,1938 @@
+{
+  "title": "AP Physics 1 & Engineering Science Fall Semester Review",
+  "totalEstimatedMinutes": 110,
+  "units": [
+    {
+      "id": "unit-1",
+      "number": 1,
+      "title": "Motion, Graphs & Engineering Linearization",
+      "subtitle": "1D/3D kinematics, graph slopes & areas, free fall, data linearization, and Engineering Design documentation",
+      "estimatedMinutes": 22,
+      "canvasSources": [
+        "188540: kinematics_notes.pdf",
+        "188540: Copy_of_Key-_Stacks_of_Kinematic_Curves.pdf",
+        "188540: Copy_of_Graph_Linearization_-_Jensen.doc.pdf",
+        "188540: Free_Fall_intro_key.pdf",
+        "188540: 1D_Motion_FRQ_Key.pdf",
+        "190678: Distance_Displacement_Worksheet.docx",
+        "190678: Worksheet_1_Position_vs_Time.docx",
+        "190678: Worksheet_2_Velocity_vs_Time.docx",
+        "190678: Worksheet_3_Acceleration_vs_Time.docx",
+        "190678: 1D_Motion_Quiz_Answer_Key.docx",
+        "190678: Gravity_Car_Challenge_Project.docx",
+        "190678: 3D Puzzle Cube Project.docx & Isometric Sketch of Blocks",
+        "AP Classroom: R1 Q5, Q16; R2 Q4, Q5, Q10, Q15; R3 Q5, Q10, Q13, Q14, Q16"
+      ],
+      "subtopics": [
+        {
+          "id": "u1-st1",
+          "title": "Distance, Displacement (1D/2D/3D) & Rolling Wheels",
+          "canvasReferences": [
+            "190678: Distance_Displacement_Worksheet.docx",
+            "190678: 1D_Motion_Quiz_Answer_Key.docx (Q7, Q9, Q10)",
+            "AP Classroom: R3 Q14"
+          ],
+          "keyFormulas": [
+            "$\\Delta \\vec{r} = \\vec{r}_f - \\vec{r}_i$",
+            "$|\\Delta \\vec{r}| = \\sqrt{\\Delta x^2 + \\Delta y^2 + \\Delta z^2}$",
+            "$\\Delta x_{\\text{wheel}} = \\pi d$ per revolution",
+            "$v_{\\text{avg}} = \\frac{\\Delta x}{\\Delta t}$ vs. $s_{\\text{avg}} = \\frac{d}{\\Delta t}$"
+          ],
+          "selfStudyNote": "Distance is scalar path length; displacement is the straight-line vector from start to finish. Speed is the magnitude of velocity (so -2v has greater speed than +v)."
+        },
+        {
+          "id": "u1-st2",
+          "title": "Kinematic Graphs (x-t, v-t, a-t), Slope & Area",
+          "canvasReferences": [
+            "188540: Copy_of_Key-_Stacks_of_Kinematic_Curves.pdf",
+            "190678: Worksheet 1-3",
+            "AP Classroom: R2 Q4, Q5, Q10; R3 Q5, Q10, Q13, Q16"
+          ],
+          "keyFormulas": [
+            "$v = \\frac{\\Delta x}{\\Delta t}$ (slope of $x$-$t$)",
+            "$a = \\frac{\\Delta v}{\\Delta t}$ (slope of $v$-$t$)",
+            "$\\Delta x = \\int v\\,dt$ (area under $v$-$t$)",
+            "$\\Delta v = \\int a\\,dt$ (area under $a$-$t$)"
+          ],
+          "selfStudyNote": "Distinguish secant slope (average velocity) from tangent slope (instantaneous velocity). An object slows down when v and a have opposite signs, regardless of whether a is negative."
+        },
+        {
+          "id": "u1-st3",
+          "title": "Constant Acceleration, Free Fall & Two-Stage Vertical Motion",
+          "canvasReferences": [
+            "188540: Which_equation_will_you_use_2026.docx_1_.pdf",
+            "190678: Vertical Motion Worksheet.docx",
+            "AP Classroom: R1 Q5; R2 Q15"
+          ],
+          "keyFormulas": [
+            "$v = v_0 + at$",
+            "$\\Delta x = v_0 t + \\frac{1}{2}at^2$",
+            "$v^2 = v_0^2 + 2a\\Delta x$",
+            "$h_{\\max} = \\frac{1}{2}at_1^2 + \\frac{(at_1)^2}{2g}$ (two-stage rocket)"
+          ],
+          "selfStudyNote": "At the peak of vertical free fall, v = 0 instantaneously, while a = -g = -9.8 m/s^2 remains downward. For a two-stage rocket, compute burnout height and burnout speed first."
+        },
+        {
+          "id": "u1-st4",
+          "title": "Graph Linearization, Data Error & Engineering Isometric/Gravity Car",
+          "canvasReferences": [
+            "188540: Copy_of_Graph_Linearization_-_Jensen.doc.pdf",
+            "190678: Gravity_Car_Challenge_Project.docx",
+            "190678: 3D Puzzle Cube Project.docx",
+            "AP Classroom: R1 Q16"
+          ],
+          "keyFormulas": [
+            "$\\Delta x = \\frac{1}{2}a t^2 \\implies \\text{slope}(\\Delta x \\text{ vs } t^2) = \\frac{1}{2}a$",
+            "6 Models: linear, inverse, quadratic, sqrt, inverse-square, constant"
+          ],
+          "selfStudyNote": "To linearize a curved physics relationship, plot the transformed axes matching the theoretical equation so the slope directly yields the target physical constant. In Engineering, 30-degree isometric axes preserve true edge lengths across 27-block puzzle pieces."
+        }
+      ],
+      "reviewCards": [
+        {
+          "id": "u1-rc1",
+          "subtopicId": "u1-st1",
+          "title": "3D Displacement vs. Path Distance & Speed",
+          "intuition": "Distance adds every leg of a trip as a positive scalar; displacement connects only start to finish in 1D, 2D, or 3D. Speed is always the non-negative magnitude of velocity.",
+          "featuredEquation": "$$|\\Delta \\vec{r}| = \\sqrt{\\Delta x^2 + \\Delta y^2 + \\Delta z^2}$$",
+          "symbols": [
+            {
+              "symbol": "\\Delta x, \\Delta y, \\Delta z",
+              "meaning": "Component changes along E, N, Up",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "kinematics-motion",
+            "title": "1D Position & Velocity Explorer",
+            "defaults": {
+              "x0": 0,
+              "v0": 4,
+              "a": -2,
+              "t": 2,
+              "tMax": 6
+            }
+          },
+          "quickCheck": {
+            "prompt": "Objects 1, 2, 3 have velocities v, -v/3, and -2v. Order their speeds.",
+            "answer": "S3 > S1 > S2",
+            "explanation": "Speed is |v|, so |-2v| > |v| > |-v/3|."
+          }
+        },
+        {
+          "id": "u1-rc2",
+          "subtopicId": "u1-st2",
+          "title": "Secant vs. Tangent Slope on x(t)",
+          "intuition": "A secant line between two points on x(t) gives average velocity; the tangent line at one instant gives instantaneous velocity. Flat segments mean v = 0 (at rest).",
+          "featuredEquation": "$$v_{\\text{avg}} = \\frac{x_2 - x_1}{t_2 - t_1}, \\quad v_{\\text{inst}} = \\left.\\frac{dx}{dt}\\right|_{t_0}$$",
+          "symbols": [
+            {
+              "symbol": "v_{\\text{inst}}",
+              "meaning": "Tangent slope of x(t)",
+              "unit": "m/s"
+            }
+          ],
+          "lab": {
+            "mode": "kinematics-motion",
+            "title": "Tangent Slope & Shaded Area Lab",
+            "defaults": {
+              "x0": 0,
+              "v0": 0,
+              "a": 2,
+              "t": 4,
+              "tMax": 8
+            }
+          },
+          "quickCheck": {
+            "prompt": "If x(t) curves upward with increasing slope, what is happening to velocity?",
+            "answer": "Velocity is increasing (positive acceleration).",
+            "explanation": "Steeper tangent slope at later times means larger v."
+          }
+        },
+        {
+          "id": "u1-rc3",
+          "subtopicId": "u1-st2",
+          "title": "Area Under v(t) & a(t) Curves",
+          "intuition": "Area between v(t) and the time axis equals displacement (signed); area below the axis is negative. Similarly, area under a(t) equals change in velocity.",
+          "featuredEquation": "$$\\Delta x = \\text{Area}_{v\\text{-}t}, \\quad \\Delta v = \\text{Area}_{a\\text{-}t}$$",
+          "symbols": [
+            {
+              "symbol": "\\Delta x",
+              "meaning": "Net displacement",
+              "unit": "m"
+            },
+            {
+              "symbol": "\\Delta v",
+              "meaning": "Change in velocity",
+              "unit": "m/s"
+            }
+          ],
+          "lab": {
+            "mode": "kinematics-motion",
+            "title": "v-t Area & Turnaround Lab",
+            "defaults": {
+              "x0": 0,
+              "v0": 6,
+              "a": -3,
+              "t": 4,
+              "tMax": 6
+            }
+          },
+          "quickCheck": {
+            "prompt": "When does an object reverse direction on a v(t) graph?",
+            "answer": "When v(t) crosses zero (t-axis).",
+            "explanation": "Sign of v flips from + to - (or - to +)."
+          }
+        },
+        {
+          "id": "u1-rc4",
+          "subtopicId": "u1-st3",
+          "title": "Kinematic Big-4 & Free Fall Symmetry",
+          "intuition": "Pick the equation that omits the unknown you neither have nor want. In free fall, acceleration is always -9.8 m/s^2 downward\u2014even at the top where v = 0.",
+          "featuredEquation": "$$v^2 = v_0^2 + 2a\\Delta y$$",
+          "symbols": [
+            {
+              "symbol": "a",
+              "meaning": "Free-fall acceleration (-g)",
+              "unit": "m/s^2"
+            }
+          ],
+          "lab": {
+            "mode": "kinematics-motion",
+            "title": "Vertical Free-Fall Simulator",
+            "defaults": {
+              "x0": 19.6,
+              "v0": 0,
+              "a": -9.8,
+              "t": 1.5,
+              "tMax": 2.5
+            }
+          },
+          "quickCheck": {
+            "prompt": "If a rock is dropped from 4x the height, does it fall for 4x as long?",
+            "answer": "No, 2x as long.",
+            "explanation": "Since y = 0.5*g*t^2, t scales as sqrt(y)."
+          }
+        },
+        {
+          "id": "u1-rc5",
+          "subtopicId": "u1-st3",
+          "title": "Two-Stage Vertical Launch (Model Rocket)",
+          "intuition": "Split powered ascent and coasting into two constant-acceleration intervals: the final velocity of Stage 1 (a*t) becomes the initial velocity of Stage 2 (under -g).",
+          "featuredEquation": "$$h_{\\max} = \\frac{1}{2}at^2 + \\frac{(at)^2}{2g}$$",
+          "symbols": [
+            {
+              "symbol": "a",
+              "meaning": "Upward engine acceleration",
+              "unit": "m/s^2"
+            },
+            {
+              "symbol": "t",
+              "meaning": "Burn duration",
+              "unit": "s"
+            }
+          ],
+          "lab": {
+            "mode": "kinematics-motion",
+            "title": "Stage 1 Burnout Lab",
+            "defaults": {
+              "x0": 0,
+              "v0": 0,
+              "a": 12,
+              "t": 3,
+              "tMax": 5
+            }
+          },
+          "quickCheck": {
+            "prompt": "What is the rocket's acceleration right after engine cutoff?",
+            "answer": "-g (downward)",
+            "explanation": "Only gravity acts once thrust stops."
+          }
+        },
+        {
+          "id": "u1-rc6",
+          "subtopicId": "u1-st4",
+          "title": "Graph Linearization & 6 Physics Models",
+          "intuition": "To verify a quadratic law like Delta x = (1/2)a t^2 experimentally, plot Delta x on the y-axis against t^2 on the x-axis. The best-fit slope equals (1/2)a.",
+          "featuredEquation": "$$\\Delta x = \\left(\\frac{1}{2}a\\right) t^2 \\implies m = \\frac{1}{2}a$$",
+          "symbols": [
+            {
+              "symbol": "m",
+              "meaning": "Linearized slope",
+              "unit": "m/s^2"
+            }
+          ],
+          "lab": {
+            "mode": "function-explorer",
+            "title": "Quadratic vs. Linearized Fit",
+            "preset": "quadratic-fit",
+            "xLabel": "t",
+            "xUnit": "s",
+            "yLabel": "\\Delta x",
+            "yUnit": "m",
+            "defaults": {
+              "paramA": 2.5,
+              "operatingX": 2,
+              "xMin": 0,
+              "xMax": 4
+            }
+          },
+          "quickCheck": {
+            "prompt": "A Delta x vs t^2 graph for a ramp has slope 1.5 m/s^2. What is the acceleration?",
+            "answer": "3.0 m/s^2",
+            "explanation": "Slope = (1/2)a, so a = 2 * 1.5 = 3.0 m/s^2."
+          }
+        },
+        {
+          "id": "u1-rc7",
+          "subtopicId": "u1-st4",
+          "title": "Engineering Notebook, Isometric 3D & Gravity Car",
+          "intuition": "Engineering documentation pairs 30-degree isometric projections (showing 3 faces with dashed hidden lines) with video-derived x(t), v(t), a(t) tables to compare design performance.",
+          "featuredEquation": "$$\\Delta x_{\\text{car}} = N_{\\text{rev}} (\\pi d)$$",
+          "symbols": [
+            {
+              "symbol": "d",
+              "meaning": "Wheel diameter",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "function-explorer",
+            "title": "Linear Model: Distance vs. Revolutions",
+            "preset": "linear-fit",
+            "xLabel": "N",
+            "xUnit": "rev",
+            "yLabel": "\\Delta x",
+            "yUnit": "m",
+            "defaults": {
+              "paramA": 0.25,
+              "paramB": 0,
+              "operatingX": 4,
+              "xMin": 0,
+              "xMax": 10
+            }
+          },
+          "quickCheck": {
+            "prompt": "Why does a 30-degree isometric grid show true lengths along all 3 axes?",
+            "answer": "All three axes are foreshortened equally.",
+            "explanation": "Unlike perspective drawing, parallel edges stay parallel and unscaled relative to each other."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "u1-q1",
+          "subtopicId": "u1-st1",
+          "type": "numerical",
+          "source": "190678 Distance_Displacement_Worksheet.docx",
+          "topic": "3D drone displacement magnitude (P0->P1->P2->P3)"
+        },
+        {
+          "id": "u1-q2",
+          "subtopicId": "u1-st1",
+          "type": "multiple-choice",
+          "source": "AP Classroom R3 Q14",
+          "topic": "Ordering speeds for velocities v, -v/3, -2v"
+        },
+        {
+          "id": "u1-q3",
+          "subtopicId": "u1-st2",
+          "type": "multiple-choice",
+          "source": "190678 1D_Motion_Quiz_Answer_Key Q8",
+          "topic": "Instantaneous velocity (tangent) vs average velocity (secant) on curved x-t",
+          "hasLab": true
+        },
+        {
+          "id": "u1-q4",
+          "subtopicId": "u1-st2",
+          "type": "numerical",
+          "source": "AP Classroom R2 Q4 & 190678 Quiz Q11",
+          "topic": "Displacement from piecewise v(t) graph area (1st & 4th quadrants)",
+          "hasLab": true
+        },
+        {
+          "id": "u1-q5",
+          "subtopicId": "u1-st2",
+          "type": "multiple-choice",
+          "source": "AP Classroom R2 Q5",
+          "topic": "Describing 3-segment motion from v(t) graph"
+        },
+        {
+          "id": "u1-q6",
+          "subtopicId": "u1-st2",
+          "type": "multiple-choice",
+          "source": "AP Classroom R2 Q10 & R3 Q5",
+          "topic": "Comparing Delta v from a(t) scatterplot areas"
+        },
+        {
+          "id": "u1-q7",
+          "subtopicId": "u1-st2",
+          "type": "multiple-choice",
+          "source": "AP Classroom R3 Q13",
+          "topic": "Two carts linear x(t) intersection & relative speeds"
+        },
+        {
+          "id": "u1-q8",
+          "subtopicId": "u1-st3",
+          "type": "numerical",
+          "source": "AP Classroom R1 Q5",
+          "topic": "Time/displacement from v(t) = 4.2 - 1.4t"
+        },
+        {
+          "id": "u1-q9",
+          "subtopicId": "u1-st3",
+          "type": "multiple-choice",
+          "source": "AP Classroom R2 Q15",
+          "topic": "Two-stage model rocket max height symbolic expression"
+        },
+        {
+          "id": "u1-q10",
+          "subtopicId": "u1-st3",
+          "type": "numerical",
+          "source": "190678 Vertical Motion Worksheet A6",
+          "topic": "Fall time from 78.4 m bridge vs 19.6 m roof"
+        },
+        {
+          "id": "u1-q11",
+          "subtopicId": "u1-st4",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q16",
+          "topic": "Linearizing ramp slide: slope of Delta x vs t^2 = (1/2)a",
+          "hasLab": true
+        },
+        {
+          "id": "u1-q12",
+          "subtopicId": "u1-st4",
+          "type": "multiple-choice",
+          "source": "190678 3D Cube Puzzle & Gravity Car",
+          "topic": "Isometric 30-deg projection & Gravity Car video data analysis"
+        }
+      ],
+      "redemptionQuestions": [
+        {
+          "id": "u1-rq1",
+          "subtopicId": "u1-st1",
+          "type": "numerical",
+          "topic": "2D delivery drone 600 m E + 800 m N displacement & path difference"
+        },
+        {
+          "id": "u1-rq2",
+          "subtopicId": "u1-st2",
+          "type": "numerical",
+          "topic": "Area under v(t) from 0 to 10 s with turnaround"
+        },
+        {
+          "id": "u1-rq3",
+          "subtopicId": "u1-st2",
+          "type": "multiple-choice",
+          "topic": "When is an object slowing down? (+v with -a vs -v with -a)"
+        },
+        {
+          "id": "u1-rq4",
+          "subtopicId": "u1-st3",
+          "type": "numerical",
+          "topic": "Ball thrown upward at 14.7 m/s: total flight time & apex height"
+        },
+        {
+          "id": "u1-rq5",
+          "subtopicId": "u1-st4",
+          "type": "multiple-choice",
+          "topic": "Linearizing T = 2*pi*sqrt(L/g) to find g from slope"
+        }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "number": 2,
+      "title": "2D Projectiles, Relative Motion & Azimuth Targeting",
+      "subtitle": "Independent x/y motion, riverboat relative velocity, symmetric & cliff/roof launches, and 000\u00b0-360\u00b0 azimuth targeting",
+      "estimatedMinutes": 22,
+      "canvasSources": [
+        "188540: 2D_Relative_Motion_Key.pdf & scoring_guide_relative_motion_river_frq.pdf",
+        "188540: lecture_problems_projectiles.pdf & Scoring_Guide_-_horizontal_launch_FRQ.pdf",
+        "190678: 2D Motion: Projectiles (29 slides)",
+        "190678: Projectile Practice 1 & Projectile Practice 3 (Azimuth)",
+        "190678: 2D_Projectile_Motion_Review.docx & 2D_Projectile_Motion_Quiz_Answer_Key.docx",
+        "AP Classroom: R1 Q1, Q7, Q15; R3 Q4, Q12"
+      ],
+      "subtopics": [
+        {
+          "id": "u2-st1",
+          "title": "Vectors & 2D Relative Motion (Riverboat Crossing)",
+          "canvasReferences": [
+            "188540: 2D_Relative_Motion_Key.pdf",
+            "188540: scoring_guide_relative_motion_river_frq.pdf"
+          ],
+          "keyFormulas": [
+            "$\\vec{v}_{B/G} = \\vec{v}_{B/W} + \\vec{v}_{W/G}$",
+            "$t_{\\text{cross}} = \\frac{W}{v_{B/W,\\perp}}$",
+            "$d_{\\text{drift}} = v_{W/G}\\, t_{\\text{cross}}$"
+          ],
+          "selfStudyNote": "Perpendicular velocity components are independent: river current affects downstream drift and ground speed, but NEVER changes crossing time when aiming straight across."
+        },
+        {
+          "id": "u2-st2",
+          "title": "Level-Ground Projectiles (R, H, T, Complementary Angles & Speed)",
+          "canvasReferences": [
+            "190678: Projectile Practice 1",
+            "AP Classroom: R1 Q1, Q7, Q15; R3 Q12"
+          ],
+          "keyFormulas": [
+            "$v_x = v_0\\cos\\theta$, $v_{y0} = v_0\\sin\\theta$",
+            "$T = \\frac{2v_{y0}}{g}$, $H = \\frac{v_{y0}^2}{2g}$, $R = \\frac{v_0^2\\sin(2\\theta)}{g}$",
+            "$v(t) = \\sqrt{v_x^2 + v_y(t)^2}$"
+          ],
+          "selfStudyNote": "At the apex, vy = 0 so speed is minimum (vx = v0 cos theta), NOT zero! Complementary angles (e.g. 25 and 65 deg) give equal range, while the higher angle has longer flight time."
+        },
+        {
+          "id": "u2-st3",
+          "title": "Asymmetric Launches (Horizontal Roof, Cliff & Quadratic Time)",
+          "canvasReferences": [
+            "188540: Scoring_Guide_-_horizontal_launch_FRQ.pdf",
+            "190678: 2D Motion Projectiles Slides 14-19",
+            "AP Classroom: R3 Q4"
+          ],
+          "keyFormulas": [
+            "$t_{\\text{horiz}} = \\sqrt{\\frac{2h}{g}}$",
+            "$4.9t^2 - v_{y0}t + (y - y_0) = 0$",
+            "$t = \\frac{v_{y0} \\pm \\sqrt{v_{y0}^2 - 19.6(y - y_0)}}{9.8}$"
+          ],
+          "selfStudyNote": "For a horizontal launch (vy0 = 0), fall time depends ONLY on height h. For angled cliff/roof landings, solve the vertical quadratic for t, rejecting negative roots and picking the descending root for higher roofs."
+        },
+        {
+          "id": "u2-st4",
+          "title": "Azimuth Navigation (000\u00b0-360\u00b0) & Wall Clearance",
+          "canvasReferences": [
+            "190678: Projectile Practice 3: Aiming at a Target",
+            "190678: 2D_Projectile_Motion_Quiz_Answer_Key.docx (Q10-13)"
+          ],
+          "keyFormulas": [
+            "$\\text{ref} = \\tan^{-1}\\!\\left(\\frac{|\\Delta E|}{|\\Delta N|}\\right)$",
+            "$\\theta_{\\text{low}} = \\frac{1}{2}\\sin^{-1}\\!\\left(\\frac{gR}{v^2}\\right),\\; \\theta_{\\text{high}} = 90^\\circ - \\theta_{\\text{low}}$"
+          ],
+          "selfStudyNote": "Azimuth is measured clockwise from North (N=000, E=090, S=180, W=270). Target is out of range if gR/v^2 > 1. Use the high angle to clear mid-path walls."
+        }
+      ],
+      "reviewCards": [
+        {
+          "id": "u2-rc1",
+          "subtopicId": "u2-st1",
+          "title": "Riverboat Relative Velocity Independence",
+          "intuition": "Aiming a boat straight across a river means its cross-river speed determines crossing time alone. The river current simply carries it downstream during that time.",
+          "featuredEquation": "$$t_{\\text{cross}} = \\frac{W}{v_{\\text{boat}}}, \\quad d_{\\text{drift}} = v_{\\text{river}}\\cdot t_{\\text{cross}}$$",
+          "symbols": [
+            {
+              "symbol": "W",
+              "meaning": "River width",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "kinematics-motion",
+            "title": "Cross-River vs. Drift Motion",
+            "defaults": {
+              "x0": 0,
+              "v0": 3,
+              "a": 0,
+              "t": 4,
+              "tMax": 8
+            }
+          },
+          "quickCheck": {
+            "prompt": "If the river current doubles, what happens to the crossing time?",
+            "answer": "Unchanged.",
+            "explanation": "Current is perpendicular to the cross-river width W."
+          }
+        },
+        {
+          "id": "u2-rc2",
+          "subtopicId": "u2-st2",
+          "title": "Level-Ground Projectile Symmetry & Apex Speed",
+          "intuition": "Horizontal velocity vx stays constant while vy drops at 9.8 m/s^2. Speed follows a smooth U-shape that dips to vx at the peak\u2014never hitting zero unless launched straight up.",
+          "featuredEquation": "$$v_{\\text{apex}} = v_0\\cos\\theta_0, \\quad H = \\frac{(v_0\\sin\\theta_0)^2}{2g}$$",
+          "symbols": [
+            {
+              "symbol": "H",
+              "meaning": "Maximum height",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "projectile-lab",
+            "title": "2D Projectile Trajectory & Velocity Vectors",
+            "defaults": {
+              "v0": 22,
+              "theta": 40,
+              "y0": 0,
+              "g": 9.8
+            }
+          },
+          "quickCheck": {
+            "prompt": "Ball A (8 m/s at 60 deg) vs Ball B (8 m/s at 30 deg): which stays in air longer?",
+            "answer": "Ball A (60 deg).",
+            "explanation": "Larger sin(theta) gives larger vy0, so T = 2*vy0/g is longer."
+          }
+        },
+        {
+          "id": "u2-rc3",
+          "subtopicId": "u2-st2",
+          "title": "Complementary Angles & Range Scaling",
+          "intuition": "Launch angles summing to 90 deg give identical level-ground range because sin(2 theta) = sin(2(90-theta)). Doubling launch speed quadruples both max height and range.",
+          "featuredEquation": "$$R = \\frac{v_0^2 \\sin(2\\theta)}{g}$$",
+          "symbols": [
+            {
+              "symbol": "R",
+              "meaning": "Level-ground horizontal range",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "projectile-lab",
+            "title": "Complementary Angle Range Explorer",
+            "defaults": {
+              "v0": 25,
+              "theta": 25,
+              "y0": 0,
+              "g": 9.8
+            }
+          },
+          "quickCheck": {
+            "prompt": "If v0 triples at fixed angle, by what factor does range R increase?",
+            "answer": "9x",
+            "explanation": "R is proportional to v0^2."
+          }
+        },
+        {
+          "id": "u2-rc4",
+          "subtopicId": "u2-st3",
+          "title": "Horizontal Launch from Height h",
+          "intuition": "A ball rolled off a cliff or roof starts with vy0 = 0, so it hits the ground at the exact same time as a ball dropped from rest from the same height.",
+          "featuredEquation": "$$t = \\sqrt{\\frac{2h}{g}}, \\quad x = v_{0x} t$$",
+          "symbols": [
+            {
+              "symbol": "h",
+              "meaning": "Launch height above landing",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "projectile-lab",
+            "title": "Horizontal Roof Launch Lab",
+            "defaults": {
+              "v0": 15,
+              "theta": 0,
+              "y0": 10,
+              "g": 9.8
+            }
+          },
+          "quickCheck": {
+            "prompt": "Ball A rolls off a 10 m roof at 5 m/s; Ball B is dropped from 10 m. Who lands first?",
+            "answer": "They land simultaneously.",
+            "explanation": "Both have vy0 = 0 and fall the same 10 m."
+          }
+        },
+        {
+          "id": "u2-rc5",
+          "subtopicId": "u2-st3",
+          "title": "Quadratic Flight Time for Cliff & Roof Landings",
+          "intuition": "When landing height y differs from y0, set y = y0 + vy0*t - 4.9t^2. Two positive roots for a higher roof mean passing that height on the way up, then landing on the way down.",
+          "featuredEquation": "$$t = \\frac{v_{y0} \\pm \\sqrt{v_{y0}^2 - 19.6(y - y_0)}}{9.8}$$",
+          "symbols": [
+            {
+              "symbol": "y - y_0",
+              "meaning": "Vertical displacement (+ higher, - lower)",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "projectile-lab",
+            "title": "Elevated Cliff Launch Lab",
+            "defaults": {
+              "v0": 15,
+              "theta": 30,
+              "y0": 10,
+              "g": 9.8
+            }
+          },
+          "quickCheck": {
+            "prompt": "What does a negative value under the square root mean?",
+            "answer": "The projectile never reaches that height.",
+            "explanation": "Target height exceeds maximum apex height."
+          }
+        },
+        {
+          "id": "u2-rc6",
+          "subtopicId": "u2-st4",
+          "title": "Azimuth (000\u00b0-360\u00b0) & High/Low Elevation Targeting",
+          "intuition": "Compute Delta E and Delta N to find horizontal range d and quadrant azimuth clockwise from North. Then solve sin(2 theta) = gR/v^2 for both low (fast) and high (wall-clearing) shots.",
+          "featuredEquation": "$$\\theta_{\\text{low}} = \\frac{1}{2}\\sin^{-1}\\!\\left(\\frac{gR}{v^2}\\right), \\quad \\theta_{\\text{high}} = 90^\\circ - \\theta_{\\text{low}}$$",
+          "symbols": [
+            {
+              "symbol": "R",
+              "meaning": "Horizontal distance d to target",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "projectile-lab",
+            "title": "Wall-Clearance High vs. Low Shot Lab",
+            "defaults": {
+              "v0": 25,
+              "theta": 65.6,
+              "y0": 0,
+              "g": 9.8
+            }
+          },
+          "quickCheck": {
+            "prompt": "Target is 72 m west and 96 m north. What is the azimuth?",
+            "answer": "323.1 deg",
+            "explanation": "ref = atan(72/96) = 36.9 deg; NW quadrant -> 360 - 36.9 = 323.1 deg."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "u2-q1",
+          "subtopicId": "u2-st1",
+          "type": "numerical",
+          "source": "188540 2D_Relative_Motion_Key / river FRQ",
+          "topic": "Riverboat crossing time & downstream drift"
+        },
+        {
+          "id": "u2-q2",
+          "subtopicId": "u2-st1",
+          "type": "multiple-choice",
+          "source": "188540 scoring_guide_relative_motion_river_frq.pdf",
+          "topic": "Effect of river speed on crossing time vs ground speed"
+        },
+        {
+          "id": "u2-q3",
+          "subtopicId": "u2-st2",
+          "type": "numerical",
+          "source": "AP Classroom R1 Q1",
+          "topic": "Max height of ball launched at 8.0 m/s, 60 deg"
+        },
+        {
+          "id": "u2-q4",
+          "subtopicId": "u2-st2",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q7",
+          "topic": "Identifying vx(t) and vy(t) graph pair for angled projectile"
+        },
+        {
+          "id": "u2-q5",
+          "subtopicId": "u2-st2",
+          "type": "multiple-choice",
+          "source": "AP Classroom R3 Q12",
+          "topic": "Graph of projectile speed v(t) vs time (non-zero minimum at apex)",
+          "hasLab": true
+        },
+        {
+          "id": "u2-q6",
+          "subtopicId": "u2-st2",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q15",
+          "topic": "Two balls at 50 m/s at different angles: which is in air longer & why"
+        },
+        {
+          "id": "u2-q7",
+          "subtopicId": "u2-st3",
+          "type": "numerical",
+          "source": "AP Classroom R3 Q4",
+          "topic": "Horizontal throw off 10 m roof landing 3 m away: find v0x",
+          "hasLab": true
+        },
+        {
+          "id": "u2-q8",
+          "subtopicId": "u2-st3",
+          "type": "numerical",
+          "source": "190678 Proj2DPPTX Slide 16",
+          "topic": "Cliff launch 15 m/s at 30 deg from 10 m cliff: range x"
+        },
+        {
+          "id": "u2-q9",
+          "subtopicId": "u2-st3",
+          "type": "numerical",
+          "source": "190678 Proj2DPPTX Slide 17 & 19",
+          "topic": "Higher roof landing (20 m/s, 60 deg onto 10 m roof): impact speed"
+        },
+        {
+          "id": "u2-q10",
+          "subtopicId": "u2-st4",
+          "type": "numerical",
+          "source": "190678 Quiz2DKey Q10-11",
+          "topic": "Azimuth from (-52, 86) relative to (20, -10)"
+        },
+        {
+          "id": "u2-q11",
+          "subtopicId": "u2-st4",
+          "type": "multiple-choice",
+          "source": "190678 ProjPrac3Key Part B & C",
+          "topic": "High vs low elevation angle for clearing a mid-path 10 m wall",
+          "hasLab": true
+        }
+      ],
+      "redemptionQuestions": [
+        {
+          "id": "u2-rq1",
+          "subtopicId": "u2-st1",
+          "type": "numerical",
+          "topic": "Upstream aim angle to cross river straight"
+        },
+        {
+          "id": "u2-rq2",
+          "subtopicId": "u2-st2",
+          "type": "numerical",
+          "topic": "Level launch 22 m/s at 40 deg: range R"
+        },
+        {
+          "id": "u2-rq3",
+          "subtopicId": "u2-st2",
+          "type": "multiple-choice",
+          "topic": "Complementary angle with equal range to 25 deg"
+        },
+        {
+          "id": "u2-rq4",
+          "subtopicId": "u2-st3",
+          "type": "numerical",
+          "topic": "Horizontal launch from 19.6 m roof at 5 m/s: horizontal distance"
+        },
+        {
+          "id": "u2-rq5",
+          "subtopicId": "u2-st4",
+          "type": "numerical",
+          "topic": "Minimum launch speed to hit target 100 m away on level ground"
+        }
+      ]
+    },
+    {
+      "id": "unit-3",
+      "number": 3,
+      "title": "Forces, Systems, Friction, Inclines & Structural Statics",
+      "subtitle": "Newton's Laws, center of mass, multi-block trains, friction, inclines, apparent weight, torque equilibrium & bridges",
+      "estimatedMinutes": 24,
+      "canvasSources": [
+        "188540: Copy_of_Hodum_Forces_Notes.pdf & Copy_of_What_is_a_system.pptx.pdf",
+        "188540: Lec-_Center_of_Mass.pdf & SC_FRQ_for_10_23.pdf",
+        "188540: 2_block_frictionless_system_frq_key.pdf & 3_block_frictionless_system_FRQ_key.pdf",
+        "188540: Friction.ppt, stopping_distance_key.pdf, inclined_planes_notes.pdf, sled_on_incline_FRQ_scoring_guide.pdf",
+        "188540: Apparent_weight_intro_problem_key.pdf, vertical_position_vs_time_elevator_FRQ_key.pdf",
+        "190678: Bridge Building Simulator & Bridge Report",
+        "AP Classroom: R1 Q8, Q11, Q12, Q17, Q18; R2 Q1, Q2, Q3, Q9, Q11, Q13; R3 Q1, Q3, Q6, Q9, Q17"
+      ],
+      "subtopics": [
+        {
+          "id": "u3-st1",
+          "title": "Newton's Laws, Systems, Center of Mass & Multi-Block Trains",
+          "canvasReferences": [
+            "188540: Copy_of_What_is_a_system.pptx.pdf",
+            "188540: Lec-_Center_of_Mass.pdf",
+            "AP Classroom: R1 Q8, Q17; R2 Q1, Q2, Q13; R3 Q1, Q6, Q9"
+          ],
+          "keyFormulas": [
+            "$\\vec{a}_{\\text{sys}} = \\frac{\\sum \\vec{F}_{\\text{ext}}}{M_{\\text{total}}}$",
+            "$x_{\\text{com}} = \\frac{\\sum m_i x_i}{\\sum m_i}$",
+            "$F_{A\\text{ on }B} = -F_{B\\text{ on }A}$"
+          ],
+          "selfStudyNote": "Find system acceleration first using total external force divided by total moving mass (a hanging mass M adds inertia M to the system, unlike a constant pulling force F0!)."
+        },
+        {
+          "id": "u3-st2",
+          "title": "Friction, Stopping Distance & Inclined Planes",
+          "canvasReferences": [
+            "188540: Friction.ppt",
+            "188540: stopping_distance_key.pdf",
+            "188540: inclined_planes_notes.pdf",
+            "AP Classroom: R1 Q11, Q12, Q18; R2 Q9, Q11; R3 Q3, Q17"
+          ],
+          "keyFormulas": [
+            "$f_s \\le \\mu_s F_N$, $f_k = \\mu_k F_N$",
+            "$F_{g,x} = mg\\sin\\theta$, $F_{g,y} = mg\\cos\\theta$",
+            "$d_{\\text{stop}} = \\frac{v_0^2}{2\\mu_k g}$"
+          ],
+          "selfStudyNote": "On an incline, align +x along the ramp and +y perpendicular. Pushing up a rough ramp at constant speed means F_applied = mg sin(theta) + mu_k mg cos(theta)."
+        },
+        {
+          "id": "u3-st3",
+          "title": "Apparent Weight (Elevators) & Accelerating Reference Frames",
+          "canvasReferences": [
+            "188540: Apparent_weight_intro_problem_key.pdf",
+            "188540: vertical_position_vs_time_elevator_FRQ_key.pdf",
+            "188540: crane_lifting_box_FRQ_key.pdf"
+          ],
+          "keyFormulas": [
+            "$F_N - mg = m a_y \\implies F_N = m(g + a_y)$"
+          ],
+          "selfStudyNote": "Scale reading equals normal force FN, not mg! FN > mg when accelerating upward (speeding up going up OR slowing down going down). FN = 0 in free fall."
+        },
+        {
+          "id": "u3-st4",
+          "title": "Structural Statics, Bridge Types/Stresses & Torque Equilibrium",
+          "canvasReferences": [
+            "190678: Bridge Building Simulator",
+            "AP Classroom: R2 Q3 (meterstick torque)"
+          ],
+          "keyFormulas": [
+            "$\\sum \\tau = 0$, $\\tau = r F_\\perp$",
+            "$\\text{Efficiency} = \\frac{\\text{Load Supported}}{\\text{Bridge Weight}}$"
+          ],
+          "selfStudyNote": "Bridges resist tension, compression, shear, bending, and torsion; Tacoma Narrows failed due to wind-induced aeroelastic resonance. For static equilibrium, net force = 0 and net torque = 0."
+        }
+      ],
+      "reviewCards": [
+        {
+          "id": "u3-rc1",
+          "subtopicId": "u3-st1",
+          "title": "System Method vs. Internal Forces (Pulley & Block Trains)",
+          "intuition": "Treat connected blocks as one system to find acceleration: internal tensions and contact forces cancel. Note that pulling with a constant force F0 accelerates faster than hanging a weight mg = F0 because the hanging mass adds inertia!",
+          "featuredEquation": "$$a_{\\text{sys}} = \\frac{F_{\\text{ext,net}}}{m_1 + m_2 + m_3}$$",
+          "symbols": [
+            {
+              "symbol": "F_{\\text{ext,net}}",
+              "meaning": "Net external force on whole system",
+              "unit": "N"
+            }
+          ],
+          "lab": {
+            "mode": "fbd-statics",
+            "title": "System Forces & Equilibrium Explorer",
+            "variant": "pulley",
+            "defaults": {
+              "loadForce": 40,
+              "pulleyStrands": 2
+            }
+          },
+          "quickCheck": {
+            "prompt": "In deep space, a 3M spacecraft pulls an M pod by cable. Which feels greater force?",
+            "answer": "Equal force on both (Newton's 3rd Law).",
+            "explanation": "The pod accelerates 3x faster because a = F/m."
+          }
+        },
+        {
+          "id": "u3-rc2",
+          "subtopicId": "u3-st1",
+          "title": "Center of Mass & String vs. Spring Carts",
+          "intuition": "With zero net external force, the system center of mass stays fixed or moves at constant velocity. Replacing a taut string with a spring delays force transfer until the spring stretches.",
+          "featuredEquation": "$$x_{\\text{com}} = \\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}$$",
+          "symbols": [
+            {
+              "symbol": "x_{\\text{com}}",
+              "meaning": "Center of mass position",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "fbd-statics",
+            "title": "Balanced Lever / COM Pivot",
+            "variant": "lever",
+            "defaults": {
+              "effortArm": 3,
+              "resistanceArm": 1,
+              "loadForce": 30,
+              "effortForce": 10
+            }
+          },
+          "quickCheck": {
+            "prompt": "Carts X & Y are linked by a spring instead of a string when Z drops. How does Z's initial acceleration compare?",
+            "answer": "Greater initially (closer to g) before the spring stretches.",
+            "explanation": "Unstretched spring exerts 0 force at t = 0."
+          }
+        },
+        {
+          "id": "u3-rc3",
+          "subtopicId": "u3-st2",
+          "title": "Inclined Plane Components & Friction",
+          "intuition": "Rotate axes to align with the ramp: gravity splits into mg sin(theta) downslope and mg cos(theta) into the ramp. Decreasing theta reduces downslope acceleration g sin(theta) and increases slide time.",
+          "featuredEquation": "$$F_{g,\\parallel} = mg\\sin\\theta, \\quad F_N = mg\\cos\\theta, \\quad f_k = \\mu_k F_N$$",
+          "symbols": [
+            {
+              "symbol": "\\theta",
+              "meaning": "Ramp angle above horizontal",
+              "unit": "deg"
+            }
+          ],
+          "lab": {
+            "mode": "fbd-statics",
+            "title": "Interactive Inclined Plane FBD",
+            "variant": "incline",
+            "defaults": {
+              "mass": 5,
+              "theta": 30,
+              "mu": 0.25
+            }
+          },
+          "quickCheck": {
+            "prompt": "If ramp angle theta decreases on a frictionless ramp, what happens to slide time t?",
+            "answer": "t increases.",
+            "explanation": "a = g sin(theta) decreases, so covering distance d takes longer."
+          }
+        },
+        {
+          "id": "u3-rc4",
+          "subtopicId": "u3-st2",
+          "title": "Stopping Distance & Rough-Surface Braking",
+          "intuition": "On a level rough surface, kinetic friction mu_k*mg causes deceleration a = -mu_k*g, independent of mass. Stopping distance grows with v0^2, while stopping time is v0 / (mu_k*g).",
+          "featuredEquation": "$$d_{\\text{stop}} = \\frac{v_0^2}{2\\mu_k g}, \\quad t_{\\text{stop}} = \\frac{v_0}{\\mu_k g}$$",
+          "symbols": [
+            {
+              "symbol": "\\mu_k",
+              "meaning": "Coefficient of kinetic friction",
+              "unit": "dimensionless"
+            }
+          ],
+          "lab": {
+            "mode": "kinematics-motion",
+            "title": "Friction Braking Kinematics",
+            "defaults": {
+              "x0": 0,
+              "v0": 12,
+              "a": -3.43,
+              "t": 3.5,
+              "tMax": 4
+            }
+          },
+          "quickCheck": {
+            "prompt": "A 2 kg block at 12 m/s slides with mu_k = 0.35. Does mass affect stopping time?",
+            "answer": "No.",
+            "explanation": "a = -mu_k*g cancels mass m."
+          }
+        },
+        {
+          "id": "u3-rc5",
+          "subtopicId": "u3-st3",
+          "title": "Apparent Weight in Elevators",
+          "intuition": "Your apparent weight is the normal force FN from the floor. Accelerating upward adds m*a to mg; accelerating downward subtracts m*a from mg.",
+          "featuredEquation": "$$F_N = m(g + a_y)$$",
+          "symbols": [
+            {
+              "symbol": "a_y",
+              "meaning": "Vertical acceleration (+ upward)",
+              "unit": "m/s^2"
+            }
+          ],
+          "lab": {
+            "mode": "fbd-statics",
+            "title": "Crane & Elevator Tension/Normal Explorer",
+            "variant": "pulley",
+            "defaults": {
+              "loadForce": 50,
+              "pulleyStrands": 1
+            }
+          },
+          "quickCheck": {
+            "prompt": "An elevator moves downward and slows to a stop. Is FN > mg, FN = mg, or FN < mg?",
+            "answer": "FN > mg.",
+            "explanation": "Slowing down while moving down means acceleration is upward (+ay)."
+          }
+        },
+        {
+          "id": "u3-rc6",
+          "subtopicId": "u3-st4",
+          "title": "Bridges, Internal Stresses & Torque Equilibrium",
+          "intuition": "Beam, arch, truss, and suspension bridges distribute tension, compression, shear, bending, and torsion. For a balanced beam or meterstick, clockwise and counterclockwise torques must cancel.",
+          "featuredEquation": "$$\\sum \\tau = r_1 F_{1\\perp} - r_2 F_{2\\perp} = 0$$",
+          "symbols": [
+            {
+              "symbol": "r",
+              "meaning": "Lever arm from pivot",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "fbd-statics",
+            "title": "Truss & Torque Equilibrium Lab",
+            "variant": "truss",
+            "defaults": {
+              "loadForce": 60,
+              "theta": 45
+            }
+          },
+          "quickCheck": {
+            "prompt": "A downward force F sits 2 ticks left of a center pivot. Where does an upward force 2F balance it?",
+            "answer": "1 tick left of the pivot.",
+            "explanation": "Wait: upward force on the SAME (left) side creates opposite (CW) torque, so 2F * 1 = F * 2!"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "u3-q1",
+          "subtopicId": "u3-st1",
+          "type": "numerical",
+          "source": "AP Classroom R1 Q8",
+          "topic": "4-force net force on 2.0 kg object from rest: time to reach target"
+        },
+        {
+          "id": "u3-q2",
+          "subtopicId": "u3-st1",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q17",
+          "topic": "Table block A: constant downward force F0 vs hanging mass M with weight F0"
+        },
+        {
+          "id": "u3-q3",
+          "subtopicId": "u3-st1",
+          "type": "multiple-choice",
+          "source": "AP Classroom R3 Q6",
+          "topic": "3 blocks A, B, C pushed by F; mass added to B -> change in F_AB and F_BC"
+        },
+        {
+          "id": "u3-q4",
+          "subtopicId": "u3-st1",
+          "type": "multiple-choice",
+          "source": "AP Classroom R2 Q13",
+          "topic": "3-block modified Atwood (m3, m2 on table, m1 hanging): acceleration/tension"
+        },
+        {
+          "id": "u3-q5",
+          "subtopicId": "u3-st1",
+          "type": "multiple-choice",
+          "source": "AP Classroom R3 Q9",
+          "topic": "Carts X, Y & hanging Z: string vs spring a1(t) vs a2(t)"
+        },
+        {
+          "id": "u3-q6",
+          "subtopicId": "u3-st2",
+          "type": "numerical",
+          "source": "AP Classroom R1 Q18",
+          "topic": "2 kg block at 12 m/s, mu_k = 0.35: stopping time"
+        },
+        {
+          "id": "u3-q7",
+          "subtopicId": "u3-st2",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q11-12",
+          "topic": "Pushing block up rough incline at constant speed v",
+          "hasLab": true
+        },
+        {
+          "id": "u3-q8",
+          "subtopicId": "u3-st2",
+          "type": "numerical",
+          "source": "AP Classroom R3 Q17",
+          "topic": "Block launched at 20 m/s up 30 deg rough ramp stops in 2.0 s: find mu_k",
+          "hasLab": true
+        },
+        {
+          "id": "u3-q9",
+          "subtopicId": "u3-st3",
+          "type": "numerical",
+          "source": "188540 Apparent_weight_intro_problem_key.pdf",
+          "topic": "70 kg person in elevator accelerating upward/downward: apparent weight FN"
+        },
+        {
+          "id": "u3-q10",
+          "subtopicId": "u3-st3",
+          "type": "multiple-choice",
+          "source": "188540 vertical_position_vs_time_elevator_FRQ_key.pdf",
+          "topic": "Reading y(t) elevator curve to rank FN across intervals"
+        },
+        {
+          "id": "u3-q11",
+          "subtopicId": "u3-st4",
+          "type": "multiple-choice",
+          "source": "AP Classroom R2 Q3",
+          "topic": "Uniform meterstick on center pivot: balancing torque with upward force",
+          "hasLab": true
+        },
+        {
+          "id": "u3-q12",
+          "subtopicId": "u3-st4",
+          "type": "multiple-choice",
+          "source": "190678 Bridge Building Simulator",
+          "topic": "Bridge stresses (tension/compression/shear/bending/torsion) & Tacoma Narrows resonance"
+        }
+      ],
+      "redemptionQuestions": [
+        {
+          "id": "u3-rq1",
+          "subtopicId": "u3-st1",
+          "type": "multiple-choice",
+          "topic": "Deep-space 3M & M spacecraft cable pull: COM and acceleration ratio"
+        },
+        {
+          "id": "u3-rq2",
+          "subtopicId": "u3-st1",
+          "type": "multiple-choice",
+          "topic": "6x6 grid 3-force FBD net force direction (AP R3 Q1)"
+        },
+        {
+          "id": "u3-rq3",
+          "subtopicId": "u3-st2",
+          "type": "multiple-choice",
+          "topic": "Block pushed horizontally: static vs kinetic friction magnitude"
+        },
+        {
+          "id": "u3-rq4",
+          "subtopicId": "u3-st3",
+          "type": "numerical",
+          "topic": "Crane lifting 500 kg box while accelerating downward at 2 m/s^2: tension"
+        },
+        {
+          "id": "u3-rq5",
+          "subtopicId": "u3-st4",
+          "type": "numerical",
+          "topic": "Bridge efficiency = Load / Weight calculation"
+        }
+      ]
+    },
+    {
+      "id": "unit-4",
+      "number": 4,
+      "title": "Circular Motion & Universal Gravitation",
+      "subtitle": "Centripetal acceleration, flat curves, vertical loops & Ferris wheels, gravitational fields, binary stars & orbital U_g",
+      "estimatedMinutes": 20,
+      "canvasSources": [
+        "188540: AP_UCM_2026.pptx.pdf (61 slides) & AP_UNIT_4_UCM_2019.pptx",
+        "188540: UCM_class_problems_key.pdf & WB 3.F Horizontal Circles",
+        "188540: SG_ExperimentalDesignUCMFRQ2026.pdf",
+        "AP Classroom: R1 Q2, Q4, Q9; R2 Q6, Q7, Q8, Q14; R3 Q7, Q15"
+      ],
+      "subtopics": [
+        {
+          "id": "u4-st1",
+          "title": "UCM Kinematics & Horizontal Curves (Friction & Conical)",
+          "canvasReferences": [
+            "188540: AP_UCM_2026.pptx.pdf",
+            "188540: WB 3.F Horizontal Circles",
+            "AP Classroom: R1 Q2"
+          ],
+          "keyFormulas": [
+            "$a_c = \\frac{v^2}{r} = \\omega^2 r$",
+            "$v = \\frac{2\\pi r}{T}$",
+            "$v_{\\max} = \\sqrt{\\mu_s g r}$"
+          ],
+          "selfStudyNote": "Centripetal force is NOT a new force on an FBD\u2014it is the inward radial net force provided by static friction (flat curve), tension, or gravity."
+        },
+        {
+          "id": "u4-st2",
+          "title": "Vertical Circles, Ferris Wheels & Pendulum Bottom Tension",
+          "canvasReferences": [
+            "188540: UCM_class_problems_key.pdf",
+            "AP Classroom: R1 Q4; R2 Q7; R3 Q7"
+          ],
+          "keyFormulas": [
+            "Bottom: $F_N - mg = m\\frac{v^2}{r}$",
+            "Top: $mg \\pm F_N = m\\frac{v^2}{r}$",
+            "Pendulum bottom: $T - mg = m\\frac{v^2}{L}$"
+          ],
+          "selfStudyNote": "At the bottom of a dip, Ferris wheel, or swing, net force points UP toward the center, so FN (or T) must exceed mg. At the top, gravity helps supply centripetal force so FN < mg."
+        },
+        {
+          "id": "u4-st3",
+          "title": "Universal Gravitation, Binary Orbits & Gravitational U_g",
+          "canvasReferences": [
+            "188540: AP_UCM_2026.pptx.pdf (Gravitation)",
+            "AP Classroom: R1 Q9; R2 Q6, Q8, Q14; R3 Q15"
+          ],
+          "keyFormulas": [
+            "$F_g = \\frac{Gm_1 m_2}{r^2}$",
+            "$g = \\frac{GM}{r^2}$",
+            "$v_{\\text{binary}} = \\sqrt{\\frac{GM}{2D}}$",
+            "$U_g = -\\frac{Gm_1 m_2}{r}$"
+          ],
+          "selfStudyNote": "Watch the orbit radius! For two identical stars separated by D, each star's orbit radius is r = D/2 while their gravitational separation is D. Gravitational potential energy Ug is negative and pairwise additive."
+        }
+      ],
+      "reviewCards": [
+        {
+          "id": "u4-rc1",
+          "subtopicId": "u4-st1",
+          "title": "Centripetal Acceleration & Direction of Net Force",
+          "intuition": "In uniform circular motion, speed is constant while velocity direction continuously turns inward. Acceleration and net force always point radially toward the center of the circle.",
+          "featuredEquation": "$$a_c = \\frac{v^2}{r} = \\omega^2 r$$",
+          "symbols": [
+            {
+              "symbol": "\\omega",
+              "meaning": "Angular speed",
+              "unit": "rad/s"
+            }
+          ],
+          "lab": {
+            "mode": "function-explorer",
+            "title": "Centripetal Acceleration vs. Speed",
+            "preset": "quadratic-fit",
+            "xLabel": "v",
+            "xUnit": "m/s",
+            "yLabel": "a_c",
+            "yUnit": "m/s^2",
+            "defaults": {
+              "paramA": 0.5,
+              "operatingX": 4,
+              "xMin": 0,
+              "xMax": 10
+            }
+          },
+          "quickCheck": {
+            "prompt": "A coin sits on a counterclockwise turntable at constant omega. Which way does static friction point?",
+            "answer": "Directly toward the center.",
+            "explanation": "No tangential acceleration since omega is constant; friction supplies inward centripetal force."
+          }
+        },
+        {
+          "id": "u4-rc2",
+          "subtopicId": "u4-st1",
+          "title": "Flat Curve Maximum Safe Speed",
+          "intuition": "On a flat road, static friction toward the turn's center provides mv^2/r. Mass cancels, leaving maximum safe speed proportional to sqrt(mu_s * g * r).",
+          "featuredEquation": "$$v_{\\max} = \\sqrt{\\mu_s g r}$$",
+          "symbols": [
+            {
+              "symbol": "\\mu_s",
+              "meaning": "Tire-road static friction coefficient",
+              "unit": "dimensionless"
+            }
+          ],
+          "lab": {
+            "mode": "function-explorer",
+            "title": "Max Curve Speed vs. Radius",
+            "preset": "rotational",
+            "xLabel": "r",
+            "xUnit": "m",
+            "yLabel": "v_{\\max}",
+            "yUnit": "m/s",
+            "defaults": {
+              "paramA": 7.84,
+              "operatingX": 25,
+              "xMin": 5,
+              "xMax": 100
+            }
+          },
+          "quickCheck": {
+            "prompt": "If a road gets wet (mu_s drops) and turn radius doubles, how does v_max change?",
+            "answer": "Depends on ratio: mu_s*r product.",
+            "explanation": "v_max scales as sqrt(mu_s * r)."
+          }
+        },
+        {
+          "id": "u4-rc3",
+          "subtopicId": "u4-st2",
+          "title": "Vertical Loops, Dips & Ferris Wheels",
+          "intuition": "At the bottom of a circular dip or Ferris wheel, normal force must support weight AND accelerate the rider upward toward the center, so FN = mg + mv^2/r > mg.",
+          "featuredEquation": "$$F_{N,\\text{bottom}} = mg + \\frac{mv^2}{r}, \\quad F_{N,\\text{top}} = mg - \\frac{mv^2}{r}$$",
+          "symbols": [
+            {
+              "symbol": "F_N",
+              "meaning": "Normal force from seat/track",
+              "unit": "N"
+            }
+          ],
+          "lab": {
+            "mode": "energy-momentum",
+            "title": "Energy-to-Speed at Bottom of Loop",
+            "variant": "energy-bars",
+            "defaults": {
+              "mass": 2,
+              "height": 5,
+              "speed": 0,
+              "springK": 0,
+              "compression": 0,
+              "wExt": 0
+            }
+          },
+          "quickCheck": {
+            "prompt": "A pendulum sphere is released from horizontal (length L). What is tension T at the vertical bottom?",
+            "answer": "T = 3mg.",
+            "explanation": "mv^2/L = 2mg from energy conservation, so T = mg + 2mg = 3mg."
+          }
+        },
+        {
+          "id": "u4-rc4",
+          "subtopicId": "u4-st3",
+          "title": "Inverse-Square Gravity & Planetary g Ratios",
+          "intuition": "Surface gravity g = GM/R^2 scales linearly with planet mass M and inversely with radius squared R^2. Above a moon of radius R, gravity never turns off\u2014it just weakens as 1/r^2.",
+          "featuredEquation": "$$g = \\frac{GM}{R^2}$$",
+          "symbols": [
+            {
+              "symbol": "r",
+              "meaning": "Center-to-center distance",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "function-explorer",
+            "title": "Inverse-Square Gravitational Field g(r)",
+            "preset": "inverse-square",
+            "xLabel": "r/R",
+            "xUnit": "",
+            "yLabel": "g/g_0",
+            "yUnit": "",
+            "defaults": {
+              "paramA": 1,
+              "operatingX": 2,
+              "xMin": 1,
+              "xMax": 5
+            }
+          },
+          "quickCheck": {
+            "prompt": "Planet Y has 2M and 2R compared to Planet X (M, R). Find g_X / g_Y.",
+            "answer": "2",
+            "explanation": "g_Y = G(2M)/(2R)^2 = (1/2) g_X, so g_X / g_Y = 2."
+          }
+        },
+        {
+          "id": "u4-rc5",
+          "subtopicId": "u4-st3",
+          "title": "Binary Star Orbits Around Center of Mass",
+          "intuition": "Two equal stars of mass M separated by D orbit their midpoint at radius r = D/2. Equate gravitational force GM^2/D^2 to centripetal force M*v^2/(D/2).",
+          "featuredEquation": "$$\\frac{GM^2}{D^2} = \\frac{Mv^2}{D/2} \\implies v = \\sqrt{\\frac{GM}{2D}}$$",
+          "symbols": [
+            {
+              "symbol": "D",
+              "meaning": "Center-to-center separation",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "function-explorer",
+            "title": "Binary Orbital Speed vs. Separation",
+            "preset": "inverse-square",
+            "xLabel": "D",
+            "xUnit": "AU",
+            "yLabel": "F_g",
+            "yUnit": "rel",
+            "defaults": {
+              "paramA": 1,
+              "operatingX": 1,
+              "xMin": 0.5,
+              "xMax": 4
+            }
+          },
+          "quickCheck": {
+            "prompt": "What is the orbit radius of each identical star if they are separated by D?",
+            "answer": "D / 2",
+            "explanation": "Both orbit the midpoint center of mass."
+          }
+        },
+        {
+          "id": "u4-rc6",
+          "subtopicId": "u4-st3",
+          "title": "Multi-Body Gravitational Potential Energy U_g",
+          "intuition": "System gravitational potential energy is the sum of -G*m_i*m_j / r_ij over every unique pair of masses. Don't forget the negative sign!",
+          "featuredEquation": "$$U_{g,\\text{sys}} = -\\left(\\frac{Gm^2}{r} + \\frac{2GMm}{r}\\right)$$",
+          "symbols": [
+            {
+              "symbol": "r",
+              "meaning": "Equilateral triangle side length",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "function-explorer",
+            "title": "Pairwise U_g Scaling",
+            "preset": "inverse-square",
+            "xLabel": "r",
+            "xUnit": "m",
+            "yLabel": "|U_g|",
+            "yUnit": "J",
+            "defaults": {
+              "paramA": 10,
+              "operatingX": 2,
+              "xMin": 0.5,
+              "xMax": 5
+            }
+          },
+          "quickCheck": {
+            "prompt": "How many pairs contribute to Ug for 3 spheres in a triangle?",
+            "answer": "3 pairs.",
+            "explanation": "Pairs (1,2), (1,3), and (2,3)."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "u4-q1",
+          "subtopicId": "u4-st1",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q2",
+          "topic": "Direction of friction/net force on coin on rotating disk"
+        },
+        {
+          "id": "u4-q2",
+          "subtopicId": "u4-st1",
+          "type": "numerical",
+          "source": "188540 WB 3.F Horizontal Circles",
+          "topic": "Max safe speed around flat curve (mu_s = 0.60, R = 45 m)",
+          "hasLab": true
+        },
+        {
+          "id": "u4-q3",
+          "subtopicId": "u4-st1",
+          "type": "numerical",
+          "source": "188540 UCM_class_problems_key.pdf",
+          "topic": "Centripetal acceleration & tension from period T and radius r"
+        },
+        {
+          "id": "u4-q4",
+          "subtopicId": "u4-st2",
+          "type": "multiple-choice",
+          "source": "AP Classroom R2 Q7",
+          "topic": "Normal force FN vs mg at circular bottom P of track"
+        },
+        {
+          "id": "u4-q5",
+          "subtopicId": "u4-st2",
+          "type": "multiple-choice",
+          "source": "AP Classroom R3 Q7",
+          "topic": "Ferris wheel top A vs bottom D: comparing FN and Fnet"
+        },
+        {
+          "id": "u4-q6",
+          "subtopicId": "u4-st2",
+          "type": "numerical",
+          "source": "AP Classroom R1 Q4",
+          "topic": "Pendulum released from horizontal (m = 0.5 kg): tension at vertical bottom Q"
+        },
+        {
+          "id": "u4-q7",
+          "subtopicId": "u4-st3",
+          "type": "multiple-choice",
+          "source": "AP Classroom R2 Q6",
+          "topic": "Planet X (R, M) vs Planet Y (2R, 2M): ratio ax / ay",
+          "hasLab": true
+        },
+        {
+          "id": "u4-q8",
+          "subtopicId": "u4-st3",
+          "type": "multiple-choice",
+          "source": "AP Classroom R2 Q8",
+          "topic": "Forces on object thrown upward to height 3R above moon"
+        },
+        {
+          "id": "u4-q9",
+          "subtopicId": "u4-st3",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q9",
+          "topic": "3 identical collinear asteroids A, B, C: net force & acceleration"
+        },
+        {
+          "id": "u4-q10",
+          "subtopicId": "u4-st3",
+          "type": "multiple-choice",
+          "source": "AP Classroom R3 Q15",
+          "topic": "Binary stars mass M separated by D: orbital speed v"
+        },
+        {
+          "id": "u4-q11",
+          "subtopicId": "u4-st3",
+          "type": "multiple-choice",
+          "source": "AP Classroom R2 Q14",
+          "topic": "Three spheres (m, m, M) in equilateral triangle side r: total Ug"
+        }
+      ],
+      "redemptionQuestions": [
+        {
+          "id": "u4-rq1",
+          "subtopicId": "u4-st1",
+          "type": "multiple-choice",
+          "topic": "Wet curve (smaller mu_s) & wider curve (larger R) effect on v_max"
+        },
+        {
+          "id": "u4-rq2",
+          "subtopicId": "u4-st2",
+          "type": "numerical",
+          "topic": "Minimum speed at top of vertical loop of radius 10 m"
+        },
+        {
+          "id": "u4-rq3",
+          "subtopicId": "u4-st2",
+          "type": "numerical",
+          "topic": "Normal force at bottom of 20 m radius dip at 10 m/s for 60 kg rider"
+        },
+        {
+          "id": "u4-rq4",
+          "subtopicId": "u4-st3",
+          "type": "multiple-choice",
+          "topic": "Gravitational field at height 2R above surface (r = 3R -> g/9)"
+        },
+        {
+          "id": "u4-rq5",
+          "subtopicId": "u4-st3",
+          "type": "multiple-choice",
+          "topic": "Orbital speed of satellite at radius 4R vs R"
+        }
+      ]
+    },
+    {
+      "id": "unit-5",
+      "number": 5,
+      "title": "Work, Energy, Momentum & Rotational Dynamics",
+      "subtitle": "Work from F-x areas, Work-Energy Theorem, mechanical energy conservation, 1D collisions/impulse & rotational kinematics",
+      "estimatedMinutes": 22,
+      "canvasSources": [
+        "188540: Work_Power_Energy_Notes.pptx.pdf (33 slides)",
+        "188540: WS-_Work_WB_4.A_-1.pdf",
+        "188540: LecEx-_Work-Energy_vs_Dynamics-Kinematics-1.pdf",
+        "AP Classroom: R1 Q3, Q6, Q10, Q13, Q14, Q19; R2 Q12; R3 Q2, Q8, Q11"
+      ],
+      "subtopics": [
+        {
+          "id": "u5-st1",
+          "title": "Work (W = Fd cos theta), F-x Graph Area & Power",
+          "canvasReferences": [
+            "188540: Work_Power_Energy_Notes.pptx.pdf",
+            "188540: WS-_Work_WB_4.A_-1.pdf",
+            "AP Classroom: R1 Q6, Q10; R3 Q2, Q11"
+          ],
+          "keyFormulas": [
+            "$W = F d \\cos\\theta = \\int F_x\\,dx$",
+            "$P = \\frac{W}{\\Delta t} = F v \\cos\\theta$"
+          ],
+          "selfStudyNote": "Force perpendicular to motion (like centripetal force or normal force on a flat floor) does ZERO work and keeps kinetic energy constant. Area under F vs x equals work done."
+        },
+        {
+          "id": "u5-st2",
+          "title": "Work-Energy Theorem & Mechanical Energy Conservation",
+          "canvasReferences": [
+            "188540: LecEx-_Work-Energy_vs_Dynamics-Kinematics-1.pdf",
+            "AP Classroom: R1 Q13; R2 Q12"
+          ],
+          "keyFormulas": [
+            "$W_{\\text{net}} = \\Delta K = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2$",
+            "$K_i + U_i + W_{\\text{nc}} = K_f + U_f$"
+          ],
+          "selfStudyNote": "Net work is positive when SPEED increases (regardless of velocity sign!), zero when speed is unchanged, and negative when speed decreases."
+        },
+        {
+          "id": "u5-st3",
+          "title": "1D Collisions, Impulse & Momentum Conservation",
+          "canvasReferences": [
+            "AP Classroom: R1 Q14; R3 Q8",
+            "188540: Force_vs_Time_graph_FRQ_key.pdf"
+          ],
+          "keyFormulas": [
+            "$\\vec{p} = m\\vec{v}$",
+            "$\\vec{J} = \\vec{F}_{\\text{avg}}\\Delta t = \\Delta \\vec{p}$",
+            "$m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}$"
+          ],
+          "selfStudyNote": "Momentum is ALWAYS conserved in isolated collisions (even inelastic ones where kinetic energy is lost to heat/deformation). Area under F(t) equals impulse Delta p."
+        },
+        {
+          "id": "u5-st4",
+          "title": "Rotational Kinematics & Rolling Without Slipping",
+          "canvasReferences": [
+            "AP Classroom: R1 Q3, Q19"
+          ],
+          "keyFormulas": [
+            "$\\omega^2 = \\omega_0^2 + 2\\alpha\\Delta\\theta$",
+            "$\\Delta\\theta = 2\\pi\\text{ rad}$ per revolution",
+            "$\\tau = r F_\\perp = I\\alpha$"
+          ],
+          "selfStudyNote": "For a disk rolling without slipping down an incline, static friction points UP the incline to provide the torque that spins the disk."
+        }
+      ],
+      "reviewCards": [
+        {
+          "id": "u5-rc1",
+          "subtopicId": "u5-st1",
+          "title": "Work, F-x Area & Zero-Work Perpendicular Forces",
+          "intuition": "Only the force component parallel to displacement does work. Area under an F(x) graph equals work; if F is perpendicular to v (as in UCM), W = 0 and kinetic energy stays constant.",
+          "featuredEquation": "$$W = F d \\cos\\theta = \\text{Area}_{F\\text{-}x}$$",
+          "symbols": [
+            {
+              "symbol": "\\theta",
+              "meaning": "Angle between F and displacement",
+              "unit": "deg"
+            }
+          ],
+          "lab": {
+            "mode": "function-explorer",
+            "title": "Linear Force-Position Work Area",
+            "preset": "linear-fit",
+            "xLabel": "x",
+            "xUnit": "m",
+            "yLabel": "F",
+            "yUnit": "N",
+            "defaults": {
+              "paramA": 4,
+              "paramB": 2,
+              "operatingX": 2,
+              "xMin": 0,
+              "xMax": 4
+            }
+          },
+          "quickCheck": {
+            "prompt": "An object moves at constant speed v under a net force F. When does K remain constant?",
+            "answer": "When F is perpendicular to v.",
+            "explanation": "cos(90 deg) = 0, so W_net = 0 and Delta K = 0."
+          }
+        },
+        {
+          "id": "u5-rc2",
+          "subtopicId": "u5-st2",
+          "title": "Work-Energy Theorem & Sign of Net Work",
+          "intuition": "W_net equals Delta K = (1/2)m(vf^2 - vi^2), which depends on SPEED squared\u2014not velocity direction! If an object slows to 0 and reverses to -vi, net work is zero.",
+          "featuredEquation": "$$W_{\\text{net}} = \\frac{1}{2}m v_f^2 - \\frac{1}{2}m v_i^2$$",
+          "symbols": [
+            {
+              "symbol": "W_{\\text{net}}",
+              "meaning": "Total work by all forces",
+              "unit": "J"
+            }
+          ],
+          "lab": {
+            "mode": "energy-momentum",
+            "title": "Work-Energy Bar Chart Lab",
+            "variant": "energy-bars",
+            "defaults": {
+              "mass": 2,
+              "height": 0,
+              "speed": 4,
+              "springK": 0,
+              "compression": 0,
+              "wExt": 12
+            }
+          },
+          "quickCheck": {
+            "prompt": "On a v(t) graph, velocity goes from -4 m/s to -8 m/s. Is W_net positive, negative, or zero?",
+            "answer": "Positive.",
+            "explanation": "Speed increased from 4 to 8 m/s, so Delta K > 0."
+          }
+        },
+        {
+          "id": "u5-rc3",
+          "subtopicId": "u5-st2",
+          "title": "Energy Conservation vs. Friction Stopping Distance",
+          "intuition": "With gravity, springs, and friction, track initial K + Ug + Us plus negative friction work (-mu_k*mg*d) to reach final energy. Friction stopping distance scales with v0^2.",
+          "featuredEquation": "$$\\frac{1}{2}m v_0^2 - \\mu_k m g D = 0 \\implies D = \\frac{v_0^2}{2\\mu_k g}$$",
+          "symbols": [
+            {
+              "symbol": "D",
+              "meaning": "Stopping distance on rough patch",
+              "unit": "m"
+            }
+          ],
+          "lab": {
+            "mode": "energy-momentum",
+            "title": "Potential, Kinetic & Spring Energy Lab",
+            "variant": "energy-bars",
+            "defaults": {
+              "mass": 2,
+              "height": 3,
+              "speed": 0,
+              "springK": 100,
+              "compression": 0.4,
+              "wExt": -10
+            }
+          },
+          "quickCheck": {
+            "prompt": "A block on a table is pulled by an identical hanging block. What force does positive work on the 2-block system?",
+            "answer": "Gravity on the hanging block.",
+            "explanation": "Tension is internal and cancels out of system work."
+          }
+        },
+        {
+          "id": "u5-rc4",
+          "subtopicId": "u5-st3",
+          "title": "1D Collisions & Momentum Conservation",
+          "intuition": "In any collision with no external impulse, total momentum m1*v1 + m2*v2 is conserved. Only elastic collisions also conserve kinetic energy.",
+          "featuredEquation": "$$m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}$$",
+          "symbols": [
+            {
+              "symbol": "p",
+              "meaning": "Linear momentum mv",
+              "unit": "kg*m/s"
+            }
+          ],
+          "lab": {
+            "mode": "energy-momentum",
+            "title": "1D Collision & Impulse Explorer",
+            "variant": "collision-impulse",
+            "defaults": {
+              "m1": 2,
+              "v1": 3,
+              "m2": 1,
+              "v2": 0,
+              "restitution": 0
+            }
+          },
+          "quickCheck": {
+            "prompt": "A 2 kg block at 3 m/s sticks to a 1 kg block at rest. Find their combined speed.",
+            "answer": "2.0 m/s.",
+            "explanation": "(2*3 + 0)/(2+1) = 6/3 = 2.0 m/s."
+          }
+        },
+        {
+          "id": "u5-rc5",
+          "subtopicId": "u5-st3",
+          "title": "Impulse-Momentum Theorem & F(t) Area",
+          "intuition": "Impulse equals the area under a Force vs. Time graph and directly equals the system's change in momentum Delta p.",
+          "featuredEquation": "$$J = \\text{Area}_{F\\text{-}t} = \\Delta p = m(v_f - v_i)$$",
+          "symbols": [
+            {
+              "symbol": "J",
+              "meaning": "Impulse",
+              "unit": "N*s"
+            }
+          ],
+          "lab": {
+            "mode": "energy-momentum",
+            "title": "Force-Time Impulse Area Lab",
+            "variant": "collision-impulse",
+            "defaults": {
+              "m1": 2,
+              "v1": 4,
+              "m2": 2,
+              "v2": -2,
+              "restitution": 1,
+              "impulsePeak": 20,
+              "impulseDuration": 0.5
+            }
+          },
+          "quickCheck": {
+            "prompt": "Two carts collide and bounce off elastically. How does Impulse on Cart 1 compare to Cart 2?",
+            "answer": "Equal magnitude, opposite direction.",
+            "explanation": "By Newton's 3rd Law, F12*dt = -F21*dt."
+          }
+        },
+        {
+          "id": "u5-rc6",
+          "subtopicId": "u5-st4",
+          "title": "Rotational Kinematics & Rolling Disk Friction",
+          "intuition": "Rotational equations mirror linear ones (theta, omega, alpha). For a disk rolling down an incline without slipping, static friction acts up the ramp to generate clockwise/roll-down torque.",
+          "featuredEquation": "$$\\omega^2 = \\omega_0^2 + 2\\alpha\\Delta\\theta$$",
+          "symbols": [
+            {
+              "symbol": "\\alpha",
+              "meaning": "Angular acceleration",
+              "unit": "rad/s^2"
+            }
+          ],
+          "lab": {
+            "mode": "function-explorer",
+            "title": "Rotational omega(t) & Torque Explorer",
+            "preset": "rotational",
+            "xLabel": "t",
+            "xUnit": "s",
+            "yLabel": "\\omega",
+            "yUnit": "rad/s",
+            "defaults": {
+              "paramA": 3,
+              "operatingX": 2,
+              "xMin": 0,
+              "xMax": 6
+            }
+          },
+          "quickCheck": {
+            "prompt": "A disk starts from rest with constant alpha. What is omega after 1 complete revolution (2*pi rad)?",
+            "answer": "sqrt(4 * pi * alpha)",
+            "explanation": "omega^2 = 2 * alpha * (2*pi) = 4*pi*alpha."
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "u5-q1",
+          "subtopicId": "u5-st1",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q6",
+          "topic": "Comparing work W1 vs W2 from two F(x) graphs"
+        },
+        {
+          "id": "u5-q2",
+          "subtopicId": "u5-st1",
+          "type": "numerical",
+          "source": "AP Classroom R3 Q2",
+          "topic": "2.0 kg object on frictionless track with F(x) scatterplot 0-2.0 m: final speed",
+          "hasLab": true
+        },
+        {
+          "id": "u5-q3",
+          "subtopicId": "u5-st1",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q10",
+          "topic": "When does kinetic energy remain constant under net force F?"
+        },
+        {
+          "id": "u5-q4",
+          "subtopicId": "u5-st1",
+          "type": "multiple-choice",
+          "source": "AP Classroom R3 Q11",
+          "topic": "2-block modified Atwood: which force does work on the system?"
+        },
+        {
+          "id": "u5-q5",
+          "subtopicId": "u5-st2",
+          "type": "multiple-choice",
+          "source": "AP Classroom R2 Q12",
+          "topic": "Sign of net work W_net across intervals of v(t) graph (1st & 4th quadrants)"
+        },
+        {
+          "id": "u5-q6",
+          "subtopicId": "u5-st2",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q13",
+          "topic": "Stopping distance D on rough patch when mass or speed doubles"
+        },
+        {
+          "id": "u5-q7",
+          "subtopicId": "u5-st2",
+          "type": "numerical",
+          "source": "188540 Work_Power_Energy_Notes.pptx.pdf",
+          "topic": "Work-Energy conservation with spring or incline",
+          "hasLab": true
+        },
+        {
+          "id": "u5-q8",
+          "subtopicId": "u5-st3",
+          "type": "numerical",
+          "source": "AP Classroom R1 Q14",
+          "topic": "2 kg at 3 m/s collides with 1 kg at rest (inelastic): final speed",
+          "hasLab": true
+        },
+        {
+          "id": "u5-q9",
+          "subtopicId": "u5-st3",
+          "type": "multiple-choice",
+          "source": "AP Classroom R3 Q8",
+          "topic": "Block m vs 2m collision momentum/velocity vectors"
+        },
+        {
+          "id": "u5-q10",
+          "subtopicId": "u5-st4",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q3",
+          "topic": "Disk rolling without slipping down incline: direction of friction force"
+        },
+        {
+          "id": "u5-q11",
+          "subtopicId": "u5-st4",
+          "type": "multiple-choice",
+          "source": "AP Classroom R1 Q19",
+          "topic": "Disk from rest with constant alpha: omega after 1st revolution"
+        }
+      ],
+      "redemptionQuestions": [
+        {
+          "id": "u5-rq1",
+          "subtopicId": "u5-st1",
+          "type": "numerical",
+          "topic": "Power P = F*v*cos(theta) for pulling crate at constant speed"
+        },
+        {
+          "id": "u5-rq2",
+          "subtopicId": "u5-st2",
+          "type": "numerical",
+          "topic": "Work-energy theorem: net work to accelerate 4 kg from 2 m/s to 6 m/s"
+        },
+        {
+          "id": "u5-rq3",
+          "subtopicId": "u5-st3",
+          "type": "numerical",
+          "topic": "Impulse from triangular F(t) graph (peak 20 N, 0.5 s) on 2 kg cart"
+        },
+        {
+          "id": "u5-rq4",
+          "subtopicId": "u5-st4",
+          "type": "numerical",
+          "topic": "Rotational kinematics: angular displacement after 4 s from rest at alpha = 2 rad/s^2"
+        },
+        {
+          "id": "u5-rq5",
+          "subtopicId": "u5-st1",
+          "type": "multiple-choice",
+          "topic": "Work done by gravity vs normal force on ramp"
+        }
+      ]
+    }
+  ]
+}
